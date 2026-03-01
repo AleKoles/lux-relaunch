@@ -1,5 +1,5 @@
 'use client'
-import { useHeaderTheme } from '../../../../providers/HeaderTheme/index.js'
+import { useHeaderTheme } from '../../../../providers/HeaderTheme/index'
 import React, { useEffect } from 'react'
 
 const PageClient: React.FC = () => {

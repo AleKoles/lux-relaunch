@@ -3,8 +3,12 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { draftMode } from 'next/headers'
 import React, { cache } from 'react'
-import { generateMeta } from '../../../utilities/generateMeta.js'
-import PageClient from './page.client.js'
+import { generateMeta } from '../../../utilities/generateMeta'
+import PageClient from './page.client'
+import { PayloadRedirects } from '../../../components/PayloadRedirects/index'
+import { LivePreviewListener } from '../../../components/LivePreviewListener/index'
+import { RenderHero } from '@luxmedien/ui/heroes'
+import { RenderLayouts } from '@luxmedien/ui/blocks/render-layouts'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -17,9 +21,7 @@ export async function generateStaticParams() {
     select: { slug: true },
   })
 
-  return pages.docs
-    ?.filter((doc) => doc.slug !== 'home')
-    .map(({ slug }) => ({ slug }))
+  return pages.docs?.filter((doc) => doc.slug !== 'home').map(({ slug }) => ({ slug }))
 }
 
 type Args = {
@@ -29,16 +31,26 @@ type Args = {
 export default async function Page({ params: paramsPromise }: Args) {
   const { isEnabled: draft } = await draftMode()
   const { slug = 'home' } = await paramsPromise
+  const url = '/' + slug
 
   const page = await queryPage({ slug })
 
   if (!page) {
-    return null
+    return <PayloadRedirects url={url} />
   }
+
+  const { hero, layout } = page as any
 
   return (
     <main>
       <PageClient />
+      {/* Allows redirects for valid pages too */}
+      <PayloadRedirects disableNotFound url={url} />
+
+      {draft && <LivePreviewListener />}
+
+      <RenderHero {...hero} />
+      <RenderLayouts blocks={layout} />
     </main>
   )
 }

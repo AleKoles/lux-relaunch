@@ -1,5 +1,178 @@
 @import 'tailwindcss';
-@import '@luxmedien/tailwind-preset/css/base';
-@import '@luxmedien/tailwind-preset/css/components';
 
 @config '../../../tailwind.config.mjs';
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-size: unset;
+    font-weight: unset;
+  }
+
+  :root {
+    --background: 211 26% 96%;
+    --foreground: 214 30% 7%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 214 30% 7%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 214 30% 7%;
+
+    --primary: 209 89% 49%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 211 18% 81%;
+    --secondary-foreground: 214 30% 7%;
+
+    --muted: 211 20% 89%;
+    --muted-foreground: 211 8% 23%;
+
+    --accent: 207 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 356 100% 43%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 211 20% 89%;
+    --input: 211 18% 97%;
+    --ring: 209 89% 49%;
+
+    --radius: 0.2rem;
+
+    --success: 196 52% 74%;
+    --warning: 34 89% 85%;
+    --error: 10 100% 86%;
+  }
+
+  [data-theme='dark'] {
+    --background: 214 38% 3%;
+    --foreground: 211 12% 92%;
+
+    --card: 211 22% 5%;
+    --card-foreground: 211 12% 92%;
+
+    --popover: 211 22% 5%;
+    --popover-foreground: 211 12% 92%;
+
+    --primary: 209 89% 49%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 211 12% 13%;
+    --secondary-foreground: 211 12% 92%;
+
+    --muted: 211 12% 11%;
+    --muted-foreground: 211 5% 56%;
+
+    --accent: 207 100% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 356 100% 43%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 211 10% 13%;
+    --input: 211 12% 11%;
+    --ring: 209 89% 49%;
+
+    --success: 196 100% 14%;
+    --warning: 34 51% 25%;
+    --error: 10 39% 43%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground min-h-screen flex flex-col;
+  }
+}
+
+@layer components {
+  .richtext > ul {
+    list-style-type: disc;
+    @apply pl-6;
+  }
+  .richtext > ul ul {
+    list-style-type: square;
+    @apply pl-6;
+  }
+  .richtext > ol {
+    list-style-type: decimal;
+    @apply pl-6;
+  }
+  .richtext > ol ol {
+    list-style-type: lower-alpha;
+    @apply pl-6;
+  }
+  .richtext > ul ol {
+    list-style-type: lower-alpha;
+    @apply pl-6;
+  }
+  .richtext > ol ul {
+    list-style-type: square;
+    @apply pl-6;
+  }
+
+  .richtext.richtext-checklist > ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .richtext.richtext-checklist > ul > li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.625rem;
+    padding-left: 0;
+  }
+  .richtext.richtext-checklist > ul > li::before {
+    content: '';
+    display: block;
+    width: 1.25rem;
+    height: 1.25rem;
+    flex-shrink: 0;
+    margin-top: 0.15em;
+    background-color: hsl(var(--primary));
+    mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 256 256'%3E%3Cpath d='M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z'/%3E%3C/svg%3E");
+    -webkit-mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+  }
+}
+
+html {
+  opacity: 0;
+}
+
+html[data-theme='dark'],
+html[data-theme='light'] {
+  opacity: initial;
+}
+
+.grecaptcha-badge {
+  z-index: 1000;
+}

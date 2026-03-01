@@ -2,9 +2,9 @@ import type { Metadata } from 'next/types'
 import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import React from 'react'
-import PageClient from './page.client.js'
+import PageClient from './page.client'
 import { getTranslations } from 'next-intl/server'
-import { generateMeta } from '../../../utilities/generateMeta.js'
+import { generateMeta } from '../../../utilities/generateMeta'
 
 export const dynamic = 'force-static'
 export const revalidate = 600

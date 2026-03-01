@@ -3,8 +3,8 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { draftMode } from 'next/headers'
 import React, { cache } from 'react'
-import { generateMeta } from '../../../../utilities/generateMeta.js'
-import PageClient from './page.client.js'
+import { generateMeta } from '../../../../utilities/generateMeta'
+import PageClient from './page.client'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -24,7 +24,6 @@ type Args = {
 }
 
 export default async function PostPage({ params: paramsPromise }: Args) {
-  const { isEnabled: draft } = await draftMode()
   const { slug = '' } = await paramsPromise
   const post = await queryPostBySlug({ slug })
 
@@ -34,7 +33,7 @@ export default async function PostPage({ params: paramsPromise }: Args) {
     <article className="pt-16 pb-16">
       <PageClient />
       <div className="container">
-        <h1>{post.title}</h1>
+        <h1>{(post as any).title}</h1>
       </div>
     </article>
   )

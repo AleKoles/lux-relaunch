@@ -3,8 +3,12 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { draftMode } from 'next/headers'
 import React, { cache } from 'react'
-import { generateMeta } from '../../../../utilities/generateMeta.js'
-import PageClient from './page.client.js'
+import { generateMeta } from '../../../../utilities/generateMeta'
+import PageClient from './page.client'
+import { PayloadRedirects } from '../../../../components/PayloadRedirects/index'
+import { LivePreviewListener } from '../../../../components/LivePreviewListener/index'
+import { RenderHero } from '@luxmedien/ui/heroes'
+import { RenderLayouts } from '@luxmedien/ui/blocks/render-layouts'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -24,14 +28,27 @@ type Args = {
 }
 
 export default async function LandingPage({ params: paramsPromise }: Args) {
+  const { isEnabled: draft } = await draftMode()
   const { slug = '' } = await paramsPromise
+  const url = '/lp/' + slug
+
   const page = await queryLandingPageBySlug({ slug })
 
-  if (!page) return null
+  if (!page) {
+    return <PayloadRedirects url={url} />
+  }
+
+  const { hero, layout } = page as any
 
   return (
     <main>
       <PageClient />
+      <PayloadRedirects disableNotFound url={url} />
+
+      {draft && <LivePreviewListener />}
+
+      <RenderHero {...hero} />
+      <RenderLayouts blocks={layout} />
     </main>
   )
 }
