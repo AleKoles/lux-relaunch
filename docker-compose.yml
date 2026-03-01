@@ -1,0 +1,31 @@
+services:
+  # payload:
+  #   image: node:20-alpine
+  #   ports:
+  #     - '3000:3000'
+  #   volumes:
+  #     - .:/home/node/app
+  #     - node_modules:/home/node/app/node_modules
+  #   working_dir: /home/node/app/
+  #   command: sh -c "corepack enable && corepack prepare pnpm@9.0.0 --activate && pnpm install && pnpm dev"
+  #   depends_on:
+  #     - postgres
+  #   env_file:
+  #     - .env
+
+  postgres:
+    restart: no
+    image: postgres:17.6
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: payload-db
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+
+volumes:
+  pgdata:
+  node_modules:

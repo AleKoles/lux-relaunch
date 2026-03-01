@@ -1,0 +1,150 @@
+{
+  "date-published": "Date Published",
+  "author": "Author",
+  "page-not-found": "This page could not be found.",
+  "go-home": "Go home",
+  "loading": "Loading, please wait...",
+  "dashboard": "Dashboard",
+  "previous": "Previous",
+  "next": "Next",
+  "more-pages": "More pages",
+  "cookie": {
+    "banner": {
+      "title": "Cookie-Einstellungen",
+      "description": "Wir verwenden Cookies, um Ihr Browsing-Erlebnis zu verbessern, personalisierte Inhalte bereitzustellen und unseren Traffic zu analysieren. Durch Klicken auf 'Alle akzeptieren' stimmen Sie der Verwendung von Cookies zu.",
+      "acceptAll": "Alle akzeptieren",
+      "rejectNonEssential": "Nicht-Essenzielle ablehnen",
+      "savePreferences": "Einstellungen speichern",
+      "compactTitle": "Wir verwenden Cookies",
+      "compactDescription": "Wir verwenden Cookies, um Ihr Browsing-Erlebnis zu verbessern, personalisierte Inhalte bereitzustellen und unseren Traffic zu analysieren.",
+      "customize": "Anpassen",
+      "rejectAll": "Alle ablehnen"
+    },
+    "groups": {
+      "essential": {
+        "name": "Essenzielle Cookies",
+        "description": "Diese Cookies sind für die Funktionalität der Website erforderlich und können nicht deaktiviert werden."
+      },
+      "analytics": {
+        "name": "Analyse-Cookies",
+        "description": "Diese Cookies helfen uns zu verstehen, wie Besucher mit unserer Website interagieren."
+      },
+      "marketing": {
+        "name": "Marketing-Cookies",
+        "description": "Diese Cookies werden verwendet, um relevante Werbung zu liefern und Kampagnenleistung zu verfolgen."
+      },
+      "comfort": {
+        "name": "Komfort-Cookies",
+        "description": "Diese Cookies verbessern Ihr Browsing-Erlebnis mit personalisierten Inhalten."
+      }
+    },
+    "services": {
+      "session": {
+        "name": "Sitzungsverwaltung",
+        "description": "Hält Ihren Sitzungsstatus über Seitenbesuche hinweg aufrecht."
+      },
+      "security": {
+        "name": "Sicherheit",
+        "description": "Schützt vor Cross-Site-Request-Forgery und anderen Sicherheitsbedrohungen."
+      },
+      "preferences": {
+        "name": "Benutzerpräferenzen",
+        "description": "Speichert Ihre Sprach- und Theme-Einstellungen."
+      },
+      "google-analytics": {
+        "name": "Google Analytics",
+        "description": "Verfolgt Seitenaufrufe, Benutzerinteraktionen und Website-Leistung."
+      },
+      "heatmaps": {
+        "name": "Heatmaps",
+        "description": "Zeichnet Benutzerinteraktionen auf, um die Benutzerfreundlichkeit der Website zu verbessern."
+      },
+      "google-ads": {
+        "name": "Google Ads",
+        "description": "Verfolgt Conversions und liefert zielgerichtete Werbung."
+      },
+      "facebook-pixel": {
+        "name": "Facebook Pixel",
+        "description": "Verfolgt Benutzerverhalten für Facebook-Werbekampagnen."
+      },
+      "youtube-embeds": {
+        "name": "YouTube-Einbettungen",
+        "description": "Ermöglicht das direkte Abspielen eingebetteter YouTube-Videos auf unserer Website."
+      },
+      "maps": {
+        "name": "Interaktive Karten",
+        "description": "Bietet interaktive Kartenfunktionalität und Standortdienste."
+      },
+      "recaptcha": {
+        "name": "reCAPTCHA",
+        "description": "Schützt vor Spam und Missbrauch."
+      }
+    },
+    "settings": {
+      "title": "Cookie-Einstellungen",
+      "description": "Verwalten Sie Ihre Cookie-Präferenzen"
+    }
+  },
+  "street": "Straße",
+  "houseNumber": "Hausnummer",
+  "zipcode": "PLZ",
+  "city": "Stadt",
+  "country": "Land",
+  "generating": "Generieren...",
+  "generateCoordinates": "Koordinaten generieren",
+  "email": "E-Mail",
+  "phone": "Telefon",
+  "address": "Adresse",
+  "search": "Suchen",
+  "noResultsFound": "Keine Ergebnisse gefunden",
+  "searchProducedNoResults": "Suche ergab keine Ergebnisse",
+  "showing": "Zeige",
+  "of": "von",
+  "posts": "Beiträge",
+  "post": "Beitrag",
+  "privacyPolicy": "Datenschutzbestimmungen",
+  "imprint": "Impressum",
+  "copyright": "©",
+  "required": "Erforderlich",
+  "addressLabel": "Anschrift",
+  "contactLabel": "Kontakt",
+  "fax": "Fax",
+  "jobs": {
+    "salaryTitle": "Gehalt",
+    "locationTitle": "Standort",
+    "employmentTypeTitle": "Anstellungsart",
+    "tasksTitle": "Diese Aufgaben erwarten dich:",
+    "requirementsTitle": "Das erwarten wir von dir:",
+    "offersTitle": "Wir bieten dir:",
+    "remoteWorkAvailable": "Homeoffice möglich",
+    "goBack": "Zurück",
+    "applyNow": "Jetzt bewerben",
+    "applySubtitle": "Senden Sie uns Ihre Bewerbung für diese Position",
+    "viewJob": "zum Stellenangebot",
+    "applicationFormTitle": "Bewerbungsformular",
+    "salaryUnits": {
+      "HOUR": "Stundenlohn",
+      "DAY": "Tageslohn",
+      "WEEK": "Wochenlohn",
+      "MONTH": "Monatsgehalt",
+      "YEAR": "Jahresgehalt"
+    },
+    "employmentTypes": {
+      "FULL_TIME": "Vollzeit",
+      "PART_TIME": "Teilzeit",
+      "CONTRACTOR": "Freelance",
+      "TEMPORARY": "Zeitarbeitsstelle",
+      "INTERN": "Praktikum",
+      "VOLUNTEER": "Ehrenamt/Unbezahlt"
+    }
+  },
+  "form": {
+    "recaptchaRequiredMessage": "Bitte akzeptieren Sie reCAPTCHA-Cookies, um dieses Formular zu sehen.",
+    "acceptPrivacyPolicy": "Ich habe die Datenschutzbestimmungen gelesen und zur Kenntnis genommen.",
+    "submitting": "Wird gesendet...",
+    "submittingForm": "Formular wird gesendet...",
+    "formSubmittedSuccess": "Formular erfolgreich gesendet!",
+    "internalServerError": "Interner Serverfehler",
+    "somethingWentWrong": "Etwas ist schief gelaufen. Bitte versuchen Sie es erneut."
+  }
+}

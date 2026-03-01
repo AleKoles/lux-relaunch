@@ -1,0 +1,149 @@
+{
+  "date-published": "Date Published",
+  "author": "Author",
+  "page-not-found": "This page could not be found.",
+  "go-home": "Go home",
+  "loading": "Loading, please wait...",
+  "posts": "Posts",
+  "post": "Post",
+  "showing": "Showing",
+  "of": "of",
+  "search": "Search",
+  "dashboard": "Dashboard",
+  "previous": "Previous",
+  "next": "Next",
+  "more-pages": "More pages",
+  "cookie": {
+    "banner": {
+      "title": "Cookie Settings",
+      "description": "We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic. By clicking 'Accept All', you consent to our use of cookies.",
+      "acceptAll": "Accept All",
+      "rejectNonEssential": "Reject Non-Essential",
+      "savePreferences": "Save Preferences",
+      "compactTitle": "We use cookies",
+      "compactDescription": "We use cookies to enhance your browsing experience, serve personalized content, and analyze our traffic.",
+      "customize": "Customize",
+      "rejectAll": "Reject All"
+    },
+    "groups": {
+      "essential": {
+        "name": "Essential Cookies",
+        "description": "These cookies are necessary for the website to function and cannot be switched off."
+      },
+      "analytics": {
+        "name": "Analytics Cookies",
+        "description": "These cookies help us understand how visitors interact with our website."
+      },
+      "marketing": {
+        "name": "Marketing Cookies",
+        "description": "These cookies are used to deliver relevant advertisements and track campaign performance."
+      },
+      "comfort": {
+        "name": "Comfort Cookies",
+        "description": "These cookies enhance your browsing experience with personalized content."
+      }
+    },
+    "services": {
+      "session": {
+        "name": "Session Management",
+        "description": "Maintains your session state across page visits."
+      },
+      "security": {
+        "name": "Security",
+        "description": "Protects against Cross-Site-Request-Forgery and other security threats."
+      },
+      "preferences": {
+        "name": "User Preferences",
+        "description": "Stores your language and theme settings."
+      },
+      "google-analytics": {
+        "name": "Google Analytics",
+        "description": "Tracks page views, user interactions, and website performance."
+      },
+      "heatmaps": {
+        "name": "Heatmaps",
+        "description": "Records user interactions to improve website usability."
+      },
+      "google-ads": {
+        "name": "Google Ads",
+        "description": "Tracks conversions and delivers targeted advertising."
+      },
+      "facebook-pixel": {
+        "name": "Facebook Pixel",
+        "description": "Tracks user behavior for Facebook advertising campaigns."
+      },
+      "youtube-embeds": {
+        "name": "YouTube Embeds",
+        "description": "Enables direct playback of embedded YouTube videos on our website."
+      },
+      "maps": {
+        "name": "Interactive Maps",
+        "description": "Provides interactive map functionality and location services."
+      },
+      "recaptcha": {
+        "name": "reCAPTCHA",
+        "description": "Protects against spam and abuse."
+      }
+    },
+    "settings": {
+      "title": "Cookie Settings",
+      "description": "Manage your cookie preferences"
+    }
+  },
+  "street": "Street",
+  "houseNumber": "House Number",
+  "zipcode": "ZIP Code",
+  "city": "City",
+  "country": "Country",
+  "generating": "Generating...",
+  "generateCoordinates": "Generate Coordinates",
+  "email": "Email",
+  "phone": "Phone",
+  "address": "Address",
+  "noResultsFound": "No results found",
+  "searchProducedNoResults": "Search produced no results",
+  "privacyPolicy": "Privacy Policy",
+  "imprint": "Imprint",
+  "copyright": "©",
+  "addressLabel": "Address",
+  "contactLabel": "Contact",
+  "fax": "Fax",
+  "jobs": {
+    "salaryTitle": "Salary",
+    "locationTitle": "Location",
+    "employmentTypeTitle": "Employment Type",
+    "tasksTitle": "These are the tasks that await you:",
+    "requirementsTitle": "This is what we expect from you:",
+    "offersTitle": "We offer you:",
+    "remoteWorkAvailable": "Remote work available",
+    "goBack": "Go Back",
+    "applyNow": "Apply Now",
+    "applySubtitle": "Send us your application for this position",
+    "viewJob": "View Job Listing",
+    "applicationFormTitle": "Application Form",
+    "salaryUnits": {
+      "HOUR": "per hour",
+      "DAY": "per day",
+      "WEEK": "per week",
+      "MONTH": "per month",
+      "YEAR": "per year"
+    },
+    "employmentTypes": {
+      "FULL_TIME": "Full Time",
+      "PART_TIME": "Part Time",
+      "CONTRACTOR": "Contractor",
+      "TEMPORARY": "Temporary",
+      "INTERN": "Internship",
+      "VOLUNTEER": "Volunteer"
+    }
+  },
+  "form": {
+    "recaptchaRequiredMessage": "Please accept reCAPTCHA cookies to see this form.",
+    "acceptPrivacyPolicy": "I have read and taken note of the Privacy Policy.",
+    "submitting": "Submitting...",
+    "submittingForm": "Submitting form...",
+    "formSubmittedSuccess": "Form submitted successfully!",
+    "internalServerError": "Internal Server Error",
+    "somethingWentWrong": "Something went wrong. Please try again."
+  }
+}
