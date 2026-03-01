@@ -1,0 +1,57 @@
+# Production Environment Variables
+project_name: "{{ lookup('env', 'PROJECT_NAME') }}"
+
+letsencrypt_email: letsencrypt@lux-medien.com
+
+# Docker Registry Configuration
+docker_registry: "{{ lookup('env', 'CI_REGISTRY_IMAGE') }}"
+
+# Database Configuration
+database_host: '{{ project_name }}-postgres'
+database_name: boilerplate
+database_user: boilerplate
+database_password: 'eke4paiZai0zoon'
+database_port: '5432'
+
+# Google Maps
+google_geocoding_api_key: "{{ lookup('env', 'GOOGLE_GEOCODING_API_KEY') | default('') }}"
+
+# Domain Configuration
+payload_host: "{{ lookup('env', 'PAYLOAD_HOST') }}"
+virtual_hosts: "{{ lookup('env', 'VIRTUAL_HOSTS') | default(payload_host) }}"
+letsencrypt_hosts: "{{ lookup('env', 'LETSENCRYPT_HOSTS') | default(payload_host) }}"
+use_redirect: "{{ lookup('env', 'USE_REDIRECT') | default('false') }}"
+alias_domains: "{{ lookup('env', 'ALIAS_DOMAINS') | default('') }}"
+public_network: webproxy
+payload_secret: "{{ lookup('env', 'PAYLOAD_SECRET') }}"
+cron_secret: "{{ lookup('env', 'CRON_SECRET') }}"
+
+redirect_env:
+  VIRTUAL_HOST: '{{ alias_domains }}'
+  LETSENCRYPT_HOST: '{{ alias_domains }}'
+  REDIRECT_TARGET: 'https://{{ payload_host }}'
+
+# Web App Environment Variables
+web_app_env:
+  NODE_ENV: production
+  PROJECT_NAME: '{{ project_name }}'
+  SITE_NAME: '{{ project_name }}'
+  PAYLOAD_HOST: '{{ payload_host }}'
+  DATABASE_URI: 'postgresql://{{ database_user }}:{{ database_password }}@{{ database_host }}:{{ database_port }}/{{ database_name }}'
+  DB_HOST: '{{ database_host }}'
+  DB_PORT: '{{ database_port }}'
+  DB_USER: '{{ database_user }}'
+  POSTGRES_DB: '{{ database_name }}'
+  POSTGRES_USER: '{{ database_user }}'
+  POSTGRES_PASSWORD: '{{ database_password }}'
+  PAYLOAD_SECRET: '{{ payload_secret }}'
+  PREVIEW_SECRET: '{{ payload_secret }}'
+  PAYLOAD_PUBLIC_SERVER_URL: 'https://{{ payload_host }}'
+  NEXT_PUBLIC_SERVER_URL: 'https://{{ payload_host }}'
+  CRON_SECRET: '{{ cron_secret }}'
+  VIRTUAL_HOST: '{{ virtual_hosts }}'
+  LETSENCRYPT_HOST: '{{ letsencrypt_hosts }}'
+  LETSENCRYPT_EMAIL: '{{ letsencrypt_email }}'
+  NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: "{{ google_maps_api_key | default('') }}"
+  GOOGLE_GEOCODING_API_KEY: "{{ google_geocoding_api_key | default('') }}"
+  MANDRILL_API_KEY: 'LnPGWj9_NJPJ_xGhyZOWgQ'

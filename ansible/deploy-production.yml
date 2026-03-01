@@ -1,0 +1,5 @@
+- hosts: production
+  roles:
+    - deploy
+  vars_files:
+    - 'vars/prod.yml'

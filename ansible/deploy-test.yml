@@ -1,0 +1,5 @@
+- hosts: dev
+  roles:
+    - deploy
+  vars_files:
+    - 'vars/dev.yml'

@@ -1,0 +1,49 @@
+# Development Environment Variables
+project_name: "{{ lookup('env', 'PROJECT_NAME') }}"
+
+letsencrypt_email: 'letsencrypt@lux-medien.com'
+
+# Docker Registry Configuration
+docker_registry: "{{ lookup('env', 'CI_REGISTRY_IMAGE') }}:develop"
+
+# Database Configuration
+database_host: '{{ project_name }}-postgres'
+database_name: boilerplate
+database_user: boilerplate
+database_password: 'eke4paiZai0zoon'
+database_port: '5432'
+
+private_network: '{{ project_name }}_network'
+public_network: 'webproxy'
+
+# Google Maps
+google_geocoding_api_key: "{{ lookup('env', 'GOOGLE_GEOCODING_API_KEY') | default('') }}"
+
+# Domain Configuration
+payload_host: "{{ lookup('env', 'PAYLOAD_HOST') }}"
+payload_secret: 'dev_Jf8d6m23ViWq78KWmqt7uXlZpTh4rNn9'
+cron_secret: 'dev_Jf8d6m23ViWq78KWmqt7uXlZpTh4rNn9'
+
+# Web App Environment Variables
+web_app_env:
+  NODE_ENV: development
+  PROJECT_NAME: '{{ project_name }}'
+  SITE_NAME: '{{ project_name }}'
+  PAYLOAD_HOST: '{{ payload_host }}'
+  DATABASE_URI: 'postgresql://{{ database_user }}:{{ database_password }}@{{ database_host }}:{{ database_port }}/{{ database_name }}'
+  DB_HOST: '{{ database_host }}'
+  DB_PORT: '{{ database_port }}'
+  DB_USER: '{{ database_user }}'
+  POSTGRES_DB: '{{ database_name }}'
+  POSTGRES_USER: '{{ database_user }}'
+  POSTGRES_PASSWORD: '{{ database_password }}'
+  PAYLOAD_SECRET: '{{ payload_secret }}'
+  PREVIEW_SECRET: '{{ payload_secret }}'
+  PAYLOAD_PUBLIC_SERVER_URL: 'https://{{ payload_host }}'
+  NEXT_PUBLIC_SERVER_URL: 'https://{{ payload_host }}'
+  CRON_SECRET: '{{ cron_secret }}'
+  VIRTUAL_HOST: '{{ payload_host }}'
+  LETSENCRYPT_HOST: '{{ payload_host }}'
+  NEXT_PUBLIC_GOOGLE_MAPS_API_KEY: "{{ google_maps_api_key | default('') }}"
+  GOOGLE_GEOCODING_API_KEY: "{{ google_geocoding_api_key | default('') }}"
+  MANDRILL_API_KEY: 'LnPGWj9_NJPJ_xGhyZOWgQ'
