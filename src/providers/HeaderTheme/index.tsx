@@ -1,8 +1,8 @@
 'use client'
 
-import type { Theme } from '../Theme/types.js'
+import type { Theme } from '../Theme/types'
 import React, { createContext, useCallback, use, useState } from 'react'
-import canUseDOM from '../../utilities/canUseDOM.js'
+import canUseDOM from '../../utilities/canUseDOM'
 
 export interface ContextType {
   headerTheme?: Theme | null

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
-import { mergeOpenGraph } from './mergeOpenGraph.js'
-import { getServerSideURL } from './getURL.js'
-import { getCachedGlobal } from './getGlobals.js'
+import { mergeOpenGraph } from './mergeOpenGraph'
+import { getServerSideURL } from './getURL'
+import { getCachedGlobal } from './getGlobals'
 
 const getImageURL = (image?: any) => {
   const serverUrl = getServerSideURL()

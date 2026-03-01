@@ -1,8 +1,8 @@
 'use client'
 
 import React, { createContext, useCallback, use, useEffect, useState } from 'react'
-import type { Theme, ThemeContextType } from './types.js'
-import { getImplicitPreference, themeLocalStorageKey } from './shared.js'
+import type { Theme, ThemeContextType } from './types'
+import { getImplicitPreference, themeLocalStorageKey } from './shared'
 
 const initialContext: ThemeContextType = {
   setTheme: () => null,

@@ -3,7 +3,7 @@ import {
   formatApacheCombinedLog,
   extractClientIp,
   getResponseSize,
-} from './utilities/access-log-formatter.js'
+} from './utilities/access-log-formatter'
 
 const SITE_ID = process.env.SITE_ID
 

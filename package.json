@@ -4,13 +4,22 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3000",
-    "build": "next build",
+    "dev": "cross-env NODE_OPTIONS=--no-deprecation next dev --turbopack",
+    "dev:prod": "rm -rf .next && pnpm build && pnpm start",
+    "build": "cross-env NODE_OPTIONS=--no-deprecation next build",
+    "postbuild": "next-sitemap --config next-sitemap.config.cjs",
     "start": "next start",
     "lint": "eslint --max-warnings 0",
+    "lint:fix": "eslint --fix",
     "check-types": "next typegen && tsc --noEmit",
     "generate:types": "payload generate:types",
-    "generate:importmap": "payload generate:importmap"
+    "generate:importmap": "payload generate:importmap",
+    "payload": "payload",
+    "migrate": "payload migrate",
+    "migrate:create": "payload migrate:create",
+    "migrate:fresh": "payload migrate:fresh",
+    "migrate:down": "payload migrate:down",
+    "migrate:reset": "payload migrate:reset"
   },
   "dependencies": {
     "@luxmedien/payload-core": "workspace:*",
@@ -20,6 +29,9 @@
     "@payloadcms/email-nodemailer": "^3.77.0",
     "@payloadcms/live-preview-react": "3.77.0",
     "@payloadcms/next": "3.77.0",
+    "@payloadcms/plugin-search": "3.77.0",
+    "@payloadcms/plugin-seo": "3.77.0",
+    "@payloadcms/richtext-lexical": "3.77.0",
     "@payloadcms/translations": "^3.77.0",
     "@vis.gl/react-google-maps": "^1.5.3",
     "geist": "^1.4.2",
@@ -34,6 +46,7 @@
   },
   "devDependencies": {
     "@luxmedien/eslint-config": "workspace:*",
+    "cross-env": "^7.0.3",
     "@luxmedien/typescript-config": "workspace:*",
     "@tailwindcss/postcss": "^4.1.14",
     "@types/node": "^22.15.3",

@@ -6,7 +6,7 @@ import type { ServerFunctionClient } from 'payload'
 import { handleServerFunctions, RootLayout } from '@payloadcms/next/layouts'
 import React from 'react'
 
-import { importMap } from './luxadmin/importMap.js'
+import { importMap } from './luxadmin/importMap'
 
 type Args = {
   children: React.ReactNode

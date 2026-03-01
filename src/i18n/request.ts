@@ -1,5 +1,5 @@
 import { getRequestConfig } from 'next-intl/server'
-import { routing } from './routing.js'
+import { routing } from './routing'
 
 import en from './messages/en.json'
 

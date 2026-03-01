@@ -1,7 +1,7 @@
 import { withPayload } from '@payloadcms/next/withPayload'
 import createNextIntlPlugin from 'next-intl/plugin'
 
-const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts')
+const withNextIntl = createNextIntlPlugin()
 
 import redirects from './redirects.js'
 
@@ -24,15 +24,18 @@ const nextConfig = {
   images: {
     minimumCacheTTL: 60 * 60 * 24 * 365,
     remotePatterns: [
-      ...[NEXT_PUBLIC_SERVER_URL, 'http://localhost:3000']
-        .filter(Boolean)
-        .map((item) => {
-          const url = new URL(item)
-          return {
-            hostname: url.hostname,
-            protocol: url.protocol.replace(':', ''),
-          }
-        }),
+      ...[
+        NEXT_PUBLIC_SERVER_URL,
+        'https://payload.test01.lux-medien.com',
+        'http://localhost:3000',
+      ].map((item) => {
+        const url = new URL(item)
+
+        return {
+          hostname: url.hostname,
+          protocol: url.protocol.replace(':', ''),
+        }
+      }),
     ],
   },
   async headers() {
@@ -54,10 +57,11 @@ const nextConfig = {
       '.js': ['.ts', '.tsx', '.js', '.jsx'],
       '.mjs': ['.mts', '.mjs'],
     }
+
     return webpackConfig
   },
   reactStrictMode: true,
   redirects,
 }
 
-export default withNextIntl(withPayload(nextConfig, { devBundleServerPackages: false }))
+export default withPayload(withNextIntl(nextConfig, { devBundleServerPackages: false }))
