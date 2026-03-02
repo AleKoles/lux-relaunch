@@ -1,36 +1,192 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/create-next-app).
+# apps/web
 
-## Getting Started
+The Next.js 15 application consuming the `@luxmedien/*` packages.
 
-First, run the development server:
+## Quick Start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+# Install dependencies (from root)
+pnpm install
+
+# Copy environment variables
+cp .env.example .env.local
+
+# Edit .env.local with your credentials
+
+# Start development
 pnpm dev
-# or
-bun dev
+
+# Access the site at http://localhost:3000
+# Access Payload admin at http://localhost:3000/luxadmin
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Project Structure
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```
+├── src/
+│   ├── app/
+│   │   ├── (frontend)/          # Public-facing routes
+│   │   │   ├── [slug]/           # Dynamic pages (home, about, etc.)
+│   │   │   ├── posts/            # Blog posts
+│   │   │   ├── jobs/             # Job listings
+│   │   │   ├── search/           # Search page
+│   │   │   ├── layout.tsx        # Root layout with Header/Footer
+│   │   │   ├── page.tsx          # Homepage
+│   │   │   └── globals.css       # Global styles
+│   │   ├── (payload)/            # Payload CMS routes
+│   │   │   └── luxadmin/         # Admin panel
+│   │   └── api/                  # API routes
+│   ├── components/               # App-specific components
+│   ├── providers/                # React context providers
+│   ├── utilities/                # Helper functions
+│   ├── i18n/                     # Next-intl configuration
+│   ├── migrations/               # Database migrations
+│   └── payload-types.ts          # Generated types (auto-generated)
+├── public/                       # Static assets
+└── package.json
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load Inter, a custom Google Font.
+## Available Scripts
 
-## Learn More
+```bash
+# Development
+pnpm dev                    # Start dev server with Turbopack
+pnpm dev:prod              # Build and start production locally
 
-To learn more about Next.js, take a look at the following resources:
+# Building
+pnpm build                 # Build for production
+pnpm start                 # Start production server
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+# Code Quality
+pnpm lint                  # Run ESLint
+pnpm lint:fix              # Fix ESLint issues
+pnpm check-types           # Run TypeScript check
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+# Payload
+pnpm payload               # Payload CLI
+pnpm generate:types        # Generate TypeScript types
+pnpm generate:importmap    # Generate import map
+pnpm migrate               # Run database migrations
+pnpm migrate:create        # Create new migration
+```
 
-## Deploy on Vercel
+## Environment Variables
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Required
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+DATABASE_URI=postgresql://user:password@localhost:5432/payload
+PAYLOAD_SECRET=your-secret-key-here
+```
+
+### Optional
+
+```bash
+# Email
+EMAIL_FROM=noreply@example.com
+MANDRILL_API_KEY=your-mandrill-key
+
+# Analytics
+GOOGLE_ANALYTICS_ID=G-XXXXXXXXXX
+GOOGLE_ADS_ID=AW-XXXXXXXXXX
+META_PIXEL_ID=XXXXXXXXXX
+
+# Cron
+CRON_SECRET=your-cron-secret
+```
+
+## Creating Pages
+
+### Static Page
+
+Pages are created in Payload CMS admin (`/luxadmin`). The `[slug]` route automatically handles them.
+
+### Dynamic Route
+
+```typescript
+// src/app/(frontend)/custom/[id]/page.tsx
+import { RenderLayouts } from '@luxmedien/ui/blocks'
+
+export default async function CustomPage({ params }: { params: { id: string } }) {
+  const data = await fetchCustomData(params.id)
+
+  return (
+    <main>
+      <h1>{data.title}</h1>
+      <RenderLayouts blocks={data.layout} />
+    </main>
+  )
+}
+```
+
+## API Routes
+
+```typescript
+// src/app/api/custom/route.ts
+import { NextRequest, NextResponse } from 'next/server'
+
+export async function POST(request: NextRequest) {
+  const body = await request.json()
+
+  // Process request
+
+  return NextResponse.json({ success: true })
+}
+```
+
+## Customizing the Header/Footer
+
+The Header and Footer are imported from `@luxmedien/ui`. To customize:
+
+1. Create a custom component in `src/components/`
+2. Replace the import in `src/app/(frontend)/layout.tsx`
+
+## Adding Custom Styles
+
+Edit `src/app/(frontend)/globals.css`:
+
+```css
+@import 'tailwindcss';
+@import '@luxmedien/tailwind-preset';
+
+/* Your custom styles */
+.my-custom-class {
+  @apply bg-primary text-primary-foreground;
+}
+```
+
+## Database Migrations
+
+```bash
+# Create migration after schema changes
+pnpm migrate:create
+
+# Run migrations
+pnpm migrate
+
+# Reset (⚠️ deletes data)
+pnpm migrate:reset
+```
+
+## Deployment
+
+### Vercel
+
+1. Connect repository to Vercel
+2. Set Root Directory to `apps/web`
+3. Add environment variables
+4. Deploy
+
+### Docker
+
+See the [Deployment Guide](../../docs/deployment.md).
+
+## Troubleshooting
+
+See the [Troubleshooting Guide](../../docs/troubleshooting.md).
+
+## Links
+
+- [Main Documentation](../../docs/README.md)
+- [Package Documentation](../../packages/payload-core/README.md)
+- [UI Components](../../packages/ui/README.md)
