@@ -2,10 +2,11 @@ import React from 'react'
 import { Footer as FooterComponent } from '@luxmedien/ui/footer'
 import { getCachedGlobal } from '@/utilities/getGlobals'
 import { getTranslations } from 'next-intl/server'
+import { Configuration, Footer as FooterType } from '@/payload-types'
 
 export async function Footer() {
-  const footerData = (await getCachedGlobal('footer', 1)()) as any
-  const configuration = (await getCachedGlobal('configuration', 1)()) as any
+  const footerData: FooterType = await getCachedGlobal('footer', 1)()
+  const configuration: Configuration = await getCachedGlobal('configuration', 1)()
   const t = await getTranslations({ locale: 'de' })
 
   const logo = configuration?.logoSmallLight

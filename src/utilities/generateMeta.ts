@@ -1,28 +1,35 @@
 import type { Metadata } from 'next'
+
+import type { Media, Page, Post, Config, Configuration } from '../payload-types'
+
 import { mergeOpenGraph } from './mergeOpenGraph'
 import { getServerSideURL } from './getURL'
 import { getCachedGlobal } from './getGlobals'
 
-const getImageURL = (image?: any) => {
+const getImageURL = (image?: Media | Config['db']['defaultIDType'] | null) => {
   const serverUrl = getServerSideURL()
+
   let url = serverUrl + '/website-template-OG.webp'
 
   if (image && typeof image === 'object' && 'url' in image) {
     const ogUrl = image.sizes?.og?.url
+
     url = ogUrl ? serverUrl + ogUrl : serverUrl + image.url
   }
 
   return url
 }
 
-export const generateMeta = async (args: { doc: any | null }): Promise<Metadata> => {
+export const generateMeta = async (args: {
+  doc: Partial<Page> | Partial<Post> | null
+}): Promise<Metadata> => {
   const { doc } = args
 
   const ogImage = getImageURL(doc?.meta?.image)
 
-  const configuration = (await getCachedGlobal('configuration', 0)()) as any
+  const configuration = (await getCachedGlobal('configuration', 0)()) as Configuration
   const companyName = configuration?.company
-  const siteName = companyName || process.env.SITE_NAME || 'My Site'
+  const siteName = companyName || process.env.SITE_NAME!
 
   const metaTitle = doc?.meta?.title
   const title = metaTitle
@@ -35,7 +42,13 @@ export const generateMeta = async (args: { doc: any | null }): Promise<Metadata>
     description: doc?.meta?.description,
     openGraph: mergeOpenGraph({
       description: doc?.meta?.description || '',
-      images: ogImage ? [{ url: ogImage }] : undefined,
+      images: ogImage
+        ? [
+            {
+              url: ogImage,
+            },
+          ]
+        : undefined,
       title,
       url: Array.isArray(doc?.slug) ? doc?.slug.join('/') : '/',
     }),

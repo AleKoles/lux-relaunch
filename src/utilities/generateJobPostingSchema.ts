@@ -1,6 +1,43 @@
 import { getServerSideURL } from './getURL'
 
-function extractTextFromLexical(node: any, html = false): string {
+interface LexicalNode {
+  text?: string
+  children?: LexicalNode[]
+  type?: string
+  tag?: string
+  listType?: string
+  fields?: { url?: string; doc?: { slug?: string } }
+}
+
+export interface JobLocation {
+  city?: string | null
+  country?: string | null
+  street?: string | null
+  houseNumber?: string | null
+  zipcode?: string | null
+  latitude?: number | null
+  longitude?: number | null
+}
+
+export interface JobSchemaData {
+  id?: string | number | null
+  title?: string | null
+  publishedAt?: string | Date | null
+  joblistText?: { root?: LexicalNode } | LexicalNode | null
+  jobLocation?: JobLocation | null
+  jobLocationTypeTELECOMMUTE?: boolean | null
+  jobEmploymentType?: string | string[] | null
+  jobSalary?: number | null
+  jobSalaryMax?: number | null
+  jobSalaryQuantitativeValue?: string | null
+}
+
+export interface ConfigurationSchemaData {
+  company?: string | null
+  logoSmallLight?: { url?: string | null } | number | null
+}
+
+function extractTextFromLexical(node: LexicalNode, html = false): string {
   if (!node || typeof node !== 'object') return ''
 
   if (node.text) {
@@ -9,7 +46,7 @@ function extractTextFromLexical(node: any, html = false): string {
 
   if (Array.isArray(node.children)) {
     return node.children
-      .map((child: any) => {
+      .map((child: LexicalNode) => {
         if (child.text) {
           return html ? escapeHtml(child.text) : child.text
         }
@@ -51,13 +88,13 @@ function escapeHtml(text: string): string {
     '"': '&quot;',
     "'": '&#039;',
   }
-  return text.replace(/[&<>"']/g, (m) => map[m])
+  return text.replace(/[&<>"']/g, (m) => map[m] ?? m)
 }
 
 function formatDate(date: string | Date | null | undefined): string {
   if (!date) return ''
   const d = typeof date === 'string' ? new Date(date) : date
-  return d.toISOString().split('T')[0]
+  return d.toISOString().split('T')[0] ?? ''
 }
 
 function getValidThroughDate(datePosted: string | Date | null | undefined): string {
@@ -74,8 +111,8 @@ function getValidThroughDate(datePosted: string | Date | null | undefined): stri
 }
 
 export function generateJobPostingSchema(
-  job: any | null,
-  configuration: any | null,
+  job: JobSchemaData | null,
+  configuration: ConfigurationSchemaData | null,
 ): object | null {
   if (!job) return null
 
@@ -94,9 +131,9 @@ export function generateJobPostingSchema(
 
   const description = job.joblistText
     ? extractTextFromLexical(
-        typeof job.joblistText === 'object' && 'root' in job.joblistText
+        typeof job.joblistText === 'object' && 'root' in job.joblistText && job.joblistText.root
           ? job.joblistText.root
-          : job.joblistText,
+          : (job.joblistText as LexicalNode),
         true,
       )
     : ''
@@ -104,7 +141,7 @@ export function generateJobPostingSchema(
   const datePosted = formatDate(job.publishedAt)
   const validThrough = getValidThroughDate(job.publishedAt)
 
-  const schema: any = {
+  const schema: Record<string, unknown> = {
     '@context': 'https://schema.org/',
     '@type': 'JobPosting',
     title: job.title || '',
@@ -127,7 +164,7 @@ export function generateJobPostingSchema(
   }
 
   if (job.jobLocation) {
-    const address: any = {
+    const address: Record<string, unknown> = {
       '@type': 'PostalAddress',
     }
 
@@ -156,14 +193,15 @@ export function generateJobPostingSchema(
   }
 
   if (logoUrl) {
-    schema.hiringOrganization.logo = logoUrl
+    const hiringOrg = schema.hiringOrganization as Record<string, unknown>
+    hiringOrg.logo = logoUrl
   }
 
   if (job.jobSalary || job.jobSalaryMax) {
     const minValue = job.jobSalary || job.jobSalaryMax || 30000
     const maxValue = job.jobSalaryMax || job.jobSalary || 30000
 
-    schema.baseSalary = {
+    const baseSalary: Record<string, unknown> = {
       '@type': 'MonetaryAmount',
       currency: 'EUR',
       minValue,
@@ -171,11 +209,13 @@ export function generateJobPostingSchema(
     }
 
     if (job.jobSalaryQuantitativeValue) {
-      schema.baseSalary.value = {
+      baseSalary.value = {
         '@type': 'QuantitativeValue',
         unitText: job.jobSalaryQuantitativeValue,
       }
     }
+
+    schema.baseSalary = baseSalary
   }
 
   return schema

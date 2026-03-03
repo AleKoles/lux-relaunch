@@ -13,6 +13,7 @@ import type { TrackingConfig } from '@luxmedien/ui/tracking-manager'
 import { TransitionProvider } from '@luxmedien/ui/page-transition'
 
 import './globals.css'
+import { Configuration } from '@/payload-types'
 
 function cn(...classes: (string | undefined)[]) {
   return classes.filter(Boolean).join(' ')
@@ -23,7 +24,7 @@ type Args = {
 }
 
 export default async function RootLayout({ children }: Args) {
-  const configuration = (await getCachedGlobal('configuration', 1)()) as any
+  const configuration: Configuration = await getCachedGlobal('configuration', 1)()
   const favicon = configuration?.favicon
   const faviconUrl = favicon && typeof favicon !== 'number' && favicon.url ? favicon.url : ''
 
@@ -46,11 +47,7 @@ export default async function RootLayout({ children }: Args) {
   }
 
   return (
-    <html
-      className={cn(GeistSans.variable, GeistMono.variable)}
-      lang="en"
-      suppressHydrationWarning
-    >
+    <html className={cn(GeistSans.variable, GeistMono.variable)} lang="en" suppressHydrationWarning>
       <head>
         <link href={faviconUrl || '/favicon.ico'} rel="icon" sizes="32x32" />
         <link href={faviconUrl || '/favicon.svg'} rel="icon" type="image/svg+xml" />

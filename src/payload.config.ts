@@ -63,6 +63,12 @@ export default buildConfig({
       jobs: {}, // enabled by default
       plugins: {
         search: { collections: ['posts'] },
+        seo: {
+          getSiteName: async (req) => {
+            const config = await req.payload.findGlobal({ slug: 'configuration', depth: 0 })
+            return config.company ?? undefined
+          },
+        },
       },
     }),
   ],

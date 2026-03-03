@@ -62,5 +62,5 @@ export default async function Page({ searchParams: searchParamsPromise }: Args) 
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations()
-  return generateMeta({ doc: { meta: { title: t('search') } } as any })
+  return generateMeta({ doc: { meta: { title: t('search') } } })
 }

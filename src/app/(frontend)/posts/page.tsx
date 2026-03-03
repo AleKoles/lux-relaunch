@@ -36,5 +36,5 @@ export default async function Page() {
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations()
-  return generateMeta({ doc: { meta: { title: t('posts') } } as any })
+  return generateMeta({ doc: { meta: { title: t('posts') } } })
 }

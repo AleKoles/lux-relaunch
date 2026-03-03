@@ -39,7 +39,7 @@ export default async function Page({ params: paramsPromise }: Args) {
     return <PayloadRedirects url={url} />
   }
 
-  const { hero, layout } = page as any
+  const { hero, layout } = page
 
   return (
     <main>

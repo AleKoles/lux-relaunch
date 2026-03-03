@@ -11,6 +11,15 @@ export interface PageTreeNode {
   [key: string]: unknown
 }
 
+interface PageMenuItem {
+  id: string | number
+  title?: string | null
+  slug?: string | null
+  parent?: { id: string | number } | string | number | null
+  menuindex?: number | null
+  breadcrumbs?: Array<{ url?: string | null; label?: string | null }>
+}
+
 async function getPagesMenu() {
   const payload = await getPayload({ config: configPromise })
 
@@ -25,11 +34,10 @@ async function getPagesMenu() {
     },
   })
 
-  const items = (pages.docs || []) as any[]
-  return buildPagesTree(items)
+  return buildPagesTree(pages.docs as PageMenuItem[])
 }
 
-const buildPagesTree = (items: any[], parentId: number | null = null): PageTreeNode[] => {
+const buildPagesTree = (items: PageMenuItem[], parentId: number | null = null): PageTreeNode[] => {
   const result: PageTreeNode[] = []
 
   items
@@ -40,9 +48,11 @@ const buildPagesTree = (items: any[], parentId: number | null = null): PageTreeN
       return itemParentId === parentId
     })
     .forEach((item) => {
-      const children = buildPagesTree(items, item.id)
+      const children = buildPagesTree(items, typeof item.id === 'number' ? item.id : null)
       result.push({
         ...item,
+        id: item.id,
+        title: item.title ?? '',
         children,
       })
     })

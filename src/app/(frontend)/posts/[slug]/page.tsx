@@ -33,7 +33,7 @@ export default async function PostPage({ params: paramsPromise }: Args) {
     <article className="pt-16 pb-16">
       <PageClient />
       <div className="container">
-        <h1>{(post as any).title}</h1>
+        <h1>{post.title}</h1>
       </div>
     </article>
   )

@@ -3,9 +3,8 @@ import configPromise from '@payload-config'
 import { getPayload } from 'payload'
 import { draftMode } from 'next/headers'
 import React, { cache } from 'react'
-import { MapPin, Clock } from 'lucide-react'
+import { MapPinIcon, ClockIcon } from '@phosphor-icons/react/dist/ssr'
 import { getTranslations } from 'next-intl/server'
-import type { Form as FormType } from '@payloadcms/plugin-form-builder/types'
 
 import { generateMeta } from '../../../../utilities/generateMeta'
 import { getCachedGlobal } from '../../../../utilities/getGlobals'
@@ -18,6 +17,7 @@ import RichText from '@luxmedien/ui/rich-text'
 import { Media } from '@luxmedien/ui/media'
 import { FormBlock } from '@luxmedien/ui/blocks'
 import { GoogleMap } from '@luxmedien/ui/blocks'
+import { Configuration } from '@/payload-types'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -45,11 +45,11 @@ export default async function JobPage({ params: paramsPromise }: Args) {
   if (!job) return <PayloadRedirects url={url} />
 
   const t = await getTranslations({ locale: 'de', namespace: 'jobs' })
-  const configuration = (await getCachedGlobal('configuration', 1)()) as any
+  const configuration: Configuration = await getCachedGlobal('configuration', 1)()
 
   let privacyPolicyUrl = ''
   if (configuration?.privacyPolicy && typeof configuration.privacyPolicy === 'object') {
-    privacyPolicyUrl = `/${(configuration.privacyPolicy as any).slug}`
+    privacyPolicyUrl = `/${configuration.privacyPolicy.slug}`
   }
 
   const recaptchaSiteKey =
@@ -71,7 +71,7 @@ export default async function JobPage({ params: paramsPromise }: Args) {
     showMap,
     form,
     enableIntro,
-  } = job as any
+  } = job
 
   const hasHeroTitle = hero && hero.type !== 'none' && hero.title
   const hasHeroDescription = hero && hero.type !== 'none' && hero.description
@@ -117,13 +117,13 @@ export default async function JobPage({ params: paramsPromise }: Args) {
               <div className="flex flex-wrap items-center gap-3 mb-6 not-prose">
                 {employmentTypeText && (
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <Clock className="h-4 w-4" />
+                    <ClockIcon className="h-4 w-4" />
                     <span>{employmentTypeText}</span>
                   </div>
                 )}
                 {locationText && (
                   <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                    <MapPin className="h-4 w-4" />
+                    <MapPinIcon className="h-4 w-4" />
                     <span>{locationText}</span>
                   </div>
                 )}
@@ -137,7 +137,7 @@ export default async function JobPage({ params: paramsPromise }: Args) {
 
               {jobImage && typeof jobImage === 'object' && (
                 <div className="mb-8 max-w-2xl not-prose">
-                  <Media resource={jobImage as any} />
+                  <Media resource={jobImage} />
                 </div>
               )}
 
@@ -183,7 +183,7 @@ export default async function JobPage({ params: paramsPromise }: Args) {
                     {t('applySubtitle')}
                   </p>
                   <FormBlock
-                    form={form as unknown as FormType}
+                    form={form}
                     enableIntro={enableIntro ?? false}
                     recaptchaSiteKey={recaptchaSiteKey}
                     privacyPolicyUrl={privacyPolicyUrl}
@@ -195,11 +195,7 @@ export default async function JobPage({ params: paramsPromise }: Args) {
         </div>
 
         {showMap && jobLocation?.latitude && jobLocation?.longitude && (
-          <GoogleMap
-            location={jobLocation}
-            apiKey={googleMapsApiKey}
-            blockType="googleMap"
-          />
+          <GoogleMap location={jobLocation} apiKey={googleMapsApiKey} blockType="googleMap" />
         )}
       </main>
     </>
@@ -209,12 +205,15 @@ export default async function JobPage({ params: paramsPromise }: Args) {
 export async function generateMetadata({ params: paramsPromise }: Args): Promise<Metadata> {
   const { slug = '' } = await paramsPromise
   const job = await queryJobBySlug({ slug })
+
   return generateMeta({ doc: job })
 }
 
 const queryJobBySlug = cache(async ({ slug }: { slug: string }) => {
   const { isEnabled: draft } = await draftMode()
+
   const payload = await getPayload({ config: configPromise })
+
   const result = await payload.find({
     collection: 'jobs',
     draft,
@@ -222,7 +221,12 @@ const queryJobBySlug = cache(async ({ slug }: { slug: string }) => {
     overrideAccess: draft,
     pagination: false,
     depth: 1,
-    where: { slug: { equals: slug } },
+    where: {
+      slug: {
+        equals: slug,
+      },
+    },
   })
+
   return result.docs?.[0] || null
 })

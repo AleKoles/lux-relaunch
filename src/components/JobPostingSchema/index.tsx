@@ -1,8 +1,9 @@
+import type { JobSchemaData, ConfigurationSchemaData } from '@/utilities/generateJobPostingSchema.js'
 import { generateJobPostingSchema } from '@/utilities/generateJobPostingSchema.js'
 
 type Props = {
-  job: any | null
-  configuration: any | null
+  job: JobSchemaData | null
+  configuration: ConfigurationSchemaData | null
 }
 
 export function JobPostingSchema({ job, configuration }: Props) {
