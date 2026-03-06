@@ -46,15 +46,20 @@
     "sonner": "^2.0.3"
   },
   "devDependencies": {
-    "@luxmedien/eslint-config": "workspace:*",
-    "cross-env": "^7.0.3",
-    "@luxmedien/typescript-config": "workspace:*",
+    "@eslint/js": "^9.39.1",
+    "@next/eslint-plugin-next": "^15.5.0",
     "@tailwindcss/postcss": "^4.1.14",
     "@types/node": "^22.15.3",
     "@types/react": "19.2.2",
     "@types/react-dom": "19.2.2",
+    "cross-env": "^7.0.3",
     "eslint": "^9.39.1",
+    "eslint-config-prettier": "^10.1.1",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "^5.2.0",
+    "globals": "^16.5.0",
     "tailwindcss": "^4.1.14",
-    "typescript": "5.9.2"
+    "typescript": "5.9.2",
+    "typescript-eslint": "^8.50.0"
   }
 }
