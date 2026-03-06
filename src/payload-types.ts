@@ -116,6 +116,9 @@ export interface Config {
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: null;
+  widgets: {
+    collections: CollectionsWidget;
+  };
   user: User;
   jobs: {
     tasks: {
@@ -471,17 +474,207 @@ export interface User {
 export interface Container {
   content?:
     | (
-        | Headline
-        | AlternatingContent
-        | MediaBlock
-        | RichText
-        | Button
-        | Spacer
-        | GoogleMap
-        | FormBlock
-        | ContactData
-        | CallToActionBlock
-        | JobList
+        | {
+            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            headline: string;
+            align?: ('left' | 'center' | 'right') | null;
+            uppercase?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'headline';
+          }
+        | {
+            items?:
+              | {
+                  media: number | Media;
+                  content?:
+                    | (
+                        | {
+                            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+                            headline: string;
+                            align?: ('left' | 'center' | 'right') | null;
+                            uppercase?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'headline';
+                          }
+                        | {
+                            richText?: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            } | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'richText';
+                          }
+                        | {
+                            label: string;
+                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            page?: (number | null) | Page;
+                            url?: string | null;
+                            phone?: string | null;
+                            email?: string | null;
+                            appearance?: ('default' | 'outline' | 'ghost') | null;
+                            color?: ('primary' | 'white' | 'black') | null;
+                            align?: ('left' | 'center' | 'right') | null;
+                            target?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'button';
+                          }
+                      )[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'alternatingContent';
+          }
+        | {
+            media: number | Media;
+            size?: ('25' | '33' | '50' | '75' | '100') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mediaBlock';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            label: string;
+            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            page?: (number | null) | Page;
+            url?: string | null;
+            phone?: string | null;
+            email?: string | null;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            target?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'button';
+          }
+        | {
+            spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'spacer';
+          }
+        | {
+            location?: {
+              street?: string | null;
+              houseNumber?: string | null;
+              zipcode?: string | null;
+              city?: string | null;
+              country?: string | null;
+              latitude?: number | null;
+              longitude?: number | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'googleMap';
+          }
+        | {
+            form: number | Form;
+            enableIntro?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formBlock';
+          }
+        | {
+            useGlobal?: boolean | null;
+            address?: {
+              street?: string | null;
+              city?: string | null;
+              zip?: string | null;
+              country?: string | null;
+            };
+            phone?: string | null;
+            email?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactData';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            links?:
+              | {
+                  link: {
+                    type?: ('reference' | 'custom') | null;
+                    newTab?: boolean | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'posts';
+                          value: number | Post;
+                        } | null);
+                    url?: string | null;
+                    label: string;
+                    /**
+                     * Choose how the link should be rendered.
+                     */
+                    appearance?: ('default' | 'outline') | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'jobList';
+          }
       )[]
     | null;
   gap: '0' | '4' | '6' | '8' | '12' | '16';
@@ -492,129 +685,6 @@ export interface Container {
   id?: string | null;
   blockName?: string | null;
   blockType: 'container';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "Headline".
- */
-export interface Headline {
-  type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
-  headline: string;
-  align?: ('left' | 'center' | 'right') | null;
-  uppercase?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'headline';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "AlternatingContent".
- */
-export interface AlternatingContent {
-  items?:
-    | {
-        media: number | Media;
-        content?: (Headline | RichText | Button)[] | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'alternatingContent';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RichText".
- */
-export interface RichText {
-  richText?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'richText';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "Button".
- */
-export interface Button {
-  label: string;
-  type?: ('internal' | 'external' | 'phone' | 'email') | null;
-  page?: (number | null) | Page;
-  url?: string | null;
-  phone?: string | null;
-  email?: string | null;
-  appearance?: ('default' | 'outline' | 'ghost') | null;
-  color?: ('primary' | 'white' | 'black') | null;
-  align?: ('left' | 'center' | 'right') | null;
-  target?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'button';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "MediaBlock".
- */
-export interface MediaBlock {
-  media: number | Media;
-  size?: ('25' | '33' | '50' | '75' | '100') | null;
-  align?: ('left' | 'center' | 'right') | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'mediaBlock';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "Spacer".
- */
-export interface Spacer {
-  spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'spacer';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "GoogleMap".
- */
-export interface GoogleMap {
-  location?: {
-    street?: string | null;
-    houseNumber?: string | null;
-    zipcode?: string | null;
-    city?: string | null;
-    country?: string | null;
-    latitude?: number | null;
-    longitude?: number | null;
-  };
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'googleMap';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "FormBlock".
- */
-export interface FormBlock {
-  form: number | Form;
-  enableIntro?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'formBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -794,6 +864,1471 @@ export interface Form {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Container50_50".
+ */
+export interface Container50_50 {
+  leftContent?:
+    | (
+        | {
+            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            headline: string;
+            align?: ('left' | 'center' | 'right') | null;
+            uppercase?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'headline';
+          }
+        | {
+            items?:
+              | {
+                  media: number | Media;
+                  content?:
+                    | (
+                        | {
+                            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+                            headline: string;
+                            align?: ('left' | 'center' | 'right') | null;
+                            uppercase?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'headline';
+                          }
+                        | {
+                            richText?: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            } | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'richText';
+                          }
+                        | {
+                            label: string;
+                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            page?: (number | null) | Page;
+                            url?: string | null;
+                            phone?: string | null;
+                            email?: string | null;
+                            appearance?: ('default' | 'outline' | 'ghost') | null;
+                            color?: ('primary' | 'white' | 'black') | null;
+                            align?: ('left' | 'center' | 'right') | null;
+                            target?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'button';
+                          }
+                      )[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'alternatingContent';
+          }
+        | {
+            media: number | Media;
+            size?: ('25' | '33' | '50' | '75' | '100') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mediaBlock';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            label: string;
+            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            page?: (number | null) | Page;
+            url?: string | null;
+            phone?: string | null;
+            email?: string | null;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            target?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'button';
+          }
+        | {
+            spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'spacer';
+          }
+        | {
+            location?: {
+              street?: string | null;
+              houseNumber?: string | null;
+              zipcode?: string | null;
+              city?: string | null;
+              country?: string | null;
+              latitude?: number | null;
+              longitude?: number | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'googleMap';
+          }
+        | {
+            form: number | Form;
+            enableIntro?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formBlock';
+          }
+        | {
+            useGlobal?: boolean | null;
+            address?: {
+              street?: string | null;
+              city?: string | null;
+              zip?: string | null;
+              country?: string | null;
+            };
+            phone?: string | null;
+            email?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactData';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            links?:
+              | {
+                  link: {
+                    type?: ('reference' | 'custom') | null;
+                    newTab?: boolean | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'posts';
+                          value: number | Post;
+                        } | null);
+                    url?: string | null;
+                    label: string;
+                    /**
+                     * Choose how the link should be rendered.
+                     */
+                    appearance?: ('default' | 'outline') | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'jobList';
+          }
+      )[]
+    | null;
+  rightContent?:
+    | (
+        | {
+            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            headline: string;
+            align?: ('left' | 'center' | 'right') | null;
+            uppercase?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'headline';
+          }
+        | {
+            items?:
+              | {
+                  media: number | Media;
+                  content?:
+                    | (
+                        | {
+                            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+                            headline: string;
+                            align?: ('left' | 'center' | 'right') | null;
+                            uppercase?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'headline';
+                          }
+                        | {
+                            richText?: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            } | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'richText';
+                          }
+                        | {
+                            label: string;
+                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            page?: (number | null) | Page;
+                            url?: string | null;
+                            phone?: string | null;
+                            email?: string | null;
+                            appearance?: ('default' | 'outline' | 'ghost') | null;
+                            color?: ('primary' | 'white' | 'black') | null;
+                            align?: ('left' | 'center' | 'right') | null;
+                            target?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'button';
+                          }
+                      )[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'alternatingContent';
+          }
+        | {
+            media: number | Media;
+            size?: ('25' | '33' | '50' | '75' | '100') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mediaBlock';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            label: string;
+            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            page?: (number | null) | Page;
+            url?: string | null;
+            phone?: string | null;
+            email?: string | null;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            target?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'button';
+          }
+        | {
+            spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'spacer';
+          }
+        | {
+            location?: {
+              street?: string | null;
+              houseNumber?: string | null;
+              zipcode?: string | null;
+              city?: string | null;
+              country?: string | null;
+              latitude?: number | null;
+              longitude?: number | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'googleMap';
+          }
+        | {
+            form: number | Form;
+            enableIntro?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formBlock';
+          }
+        | {
+            useGlobal?: boolean | null;
+            address?: {
+              street?: string | null;
+              city?: string | null;
+              zip?: string | null;
+              country?: string | null;
+            };
+            phone?: string | null;
+            email?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactData';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            links?:
+              | {
+                  link: {
+                    type?: ('reference' | 'custom') | null;
+                    newTab?: boolean | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'posts';
+                          value: number | Post;
+                        } | null);
+                    url?: string | null;
+                    label: string;
+                    /**
+                     * Choose how the link should be rendered.
+                     */
+                    appearance?: ('default' | 'outline') | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'jobList';
+          }
+      )[]
+    | null;
+  gap: '0' | '4' | '6' | '8' | '12' | '16';
+  spaceY: '0' | '4' | '6' | '8' | '12' | '16' | '20' | '24';
+  spaceMobile: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  spaceTablet: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  spaceDesktop: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  reverse: boolean;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'container50';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Container70_30".
+ */
+export interface Container70_30 {
+  leftContent?:
+    | (
+        | {
+            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            headline: string;
+            align?: ('left' | 'center' | 'right') | null;
+            uppercase?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'headline';
+          }
+        | {
+            items?:
+              | {
+                  media: number | Media;
+                  content?:
+                    | (
+                        | {
+                            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+                            headline: string;
+                            align?: ('left' | 'center' | 'right') | null;
+                            uppercase?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'headline';
+                          }
+                        | {
+                            richText?: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            } | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'richText';
+                          }
+                        | {
+                            label: string;
+                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            page?: (number | null) | Page;
+                            url?: string | null;
+                            phone?: string | null;
+                            email?: string | null;
+                            appearance?: ('default' | 'outline' | 'ghost') | null;
+                            color?: ('primary' | 'white' | 'black') | null;
+                            align?: ('left' | 'center' | 'right') | null;
+                            target?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'button';
+                          }
+                      )[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'alternatingContent';
+          }
+        | {
+            media: number | Media;
+            size?: ('25' | '33' | '50' | '75' | '100') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mediaBlock';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            label: string;
+            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            page?: (number | null) | Page;
+            url?: string | null;
+            phone?: string | null;
+            email?: string | null;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            target?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'button';
+          }
+        | {
+            spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'spacer';
+          }
+        | {
+            location?: {
+              street?: string | null;
+              houseNumber?: string | null;
+              zipcode?: string | null;
+              city?: string | null;
+              country?: string | null;
+              latitude?: number | null;
+              longitude?: number | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'googleMap';
+          }
+        | {
+            form: number | Form;
+            enableIntro?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formBlock';
+          }
+        | {
+            useGlobal?: boolean | null;
+            address?: {
+              street?: string | null;
+              city?: string | null;
+              zip?: string | null;
+              country?: string | null;
+            };
+            phone?: string | null;
+            email?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactData';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            links?:
+              | {
+                  link: {
+                    type?: ('reference' | 'custom') | null;
+                    newTab?: boolean | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'posts';
+                          value: number | Post;
+                        } | null);
+                    url?: string | null;
+                    label: string;
+                    /**
+                     * Choose how the link should be rendered.
+                     */
+                    appearance?: ('default' | 'outline') | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'jobList';
+          }
+      )[]
+    | null;
+  rightContent?:
+    | (
+        | {
+            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            headline: string;
+            align?: ('left' | 'center' | 'right') | null;
+            uppercase?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'headline';
+          }
+        | {
+            items?:
+              | {
+                  media: number | Media;
+                  content?:
+                    | (
+                        | {
+                            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+                            headline: string;
+                            align?: ('left' | 'center' | 'right') | null;
+                            uppercase?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'headline';
+                          }
+                        | {
+                            richText?: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            } | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'richText';
+                          }
+                        | {
+                            label: string;
+                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            page?: (number | null) | Page;
+                            url?: string | null;
+                            phone?: string | null;
+                            email?: string | null;
+                            appearance?: ('default' | 'outline' | 'ghost') | null;
+                            color?: ('primary' | 'white' | 'black') | null;
+                            align?: ('left' | 'center' | 'right') | null;
+                            target?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'button';
+                          }
+                      )[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'alternatingContent';
+          }
+        | {
+            media: number | Media;
+            size?: ('25' | '33' | '50' | '75' | '100') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mediaBlock';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            label: string;
+            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            page?: (number | null) | Page;
+            url?: string | null;
+            phone?: string | null;
+            email?: string | null;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            target?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'button';
+          }
+        | {
+            spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'spacer';
+          }
+        | {
+            location?: {
+              street?: string | null;
+              houseNumber?: string | null;
+              zipcode?: string | null;
+              city?: string | null;
+              country?: string | null;
+              latitude?: number | null;
+              longitude?: number | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'googleMap';
+          }
+        | {
+            form: number | Form;
+            enableIntro?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formBlock';
+          }
+        | {
+            useGlobal?: boolean | null;
+            address?: {
+              street?: string | null;
+              city?: string | null;
+              zip?: string | null;
+              country?: string | null;
+            };
+            phone?: string | null;
+            email?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactData';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            links?:
+              | {
+                  link: {
+                    type?: ('reference' | 'custom') | null;
+                    newTab?: boolean | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'posts';
+                          value: number | Post;
+                        } | null);
+                    url?: string | null;
+                    label: string;
+                    /**
+                     * Choose how the link should be rendered.
+                     */
+                    appearance?: ('default' | 'outline') | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'jobList';
+          }
+      )[]
+    | null;
+  gap: '0' | '4' | '6' | '8' | '12' | '16';
+  spaceY: '0' | '4' | '6' | '8' | '12' | '16' | '20' | '24';
+  spaceMobile: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  spaceTablet: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  spaceDesktop: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  reverse: boolean;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'container70';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Container60_40".
+ */
+export interface Container60_40 {
+  leftContent?:
+    | (
+        | {
+            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            headline: string;
+            align?: ('left' | 'center' | 'right') | null;
+            uppercase?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'headline';
+          }
+        | {
+            items?:
+              | {
+                  media: number | Media;
+                  content?:
+                    | (
+                        | {
+                            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+                            headline: string;
+                            align?: ('left' | 'center' | 'right') | null;
+                            uppercase?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'headline';
+                          }
+                        | {
+                            richText?: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            } | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'richText';
+                          }
+                        | {
+                            label: string;
+                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            page?: (number | null) | Page;
+                            url?: string | null;
+                            phone?: string | null;
+                            email?: string | null;
+                            appearance?: ('default' | 'outline' | 'ghost') | null;
+                            color?: ('primary' | 'white' | 'black') | null;
+                            align?: ('left' | 'center' | 'right') | null;
+                            target?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'button';
+                          }
+                      )[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'alternatingContent';
+          }
+        | {
+            media: number | Media;
+            size?: ('25' | '33' | '50' | '75' | '100') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mediaBlock';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            label: string;
+            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            page?: (number | null) | Page;
+            url?: string | null;
+            phone?: string | null;
+            email?: string | null;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            target?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'button';
+          }
+        | {
+            spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'spacer';
+          }
+        | {
+            location?: {
+              street?: string | null;
+              houseNumber?: string | null;
+              zipcode?: string | null;
+              city?: string | null;
+              country?: string | null;
+              latitude?: number | null;
+              longitude?: number | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'googleMap';
+          }
+        | {
+            form: number | Form;
+            enableIntro?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formBlock';
+          }
+        | {
+            useGlobal?: boolean | null;
+            address?: {
+              street?: string | null;
+              city?: string | null;
+              zip?: string | null;
+              country?: string | null;
+            };
+            phone?: string | null;
+            email?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactData';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            links?:
+              | {
+                  link: {
+                    type?: ('reference' | 'custom') | null;
+                    newTab?: boolean | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'posts';
+                          value: number | Post;
+                        } | null);
+                    url?: string | null;
+                    label: string;
+                    /**
+                     * Choose how the link should be rendered.
+                     */
+                    appearance?: ('default' | 'outline') | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'jobList';
+          }
+      )[]
+    | null;
+  rightContent?:
+    | (
+        | {
+            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            headline: string;
+            align?: ('left' | 'center' | 'right') | null;
+            uppercase?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'headline';
+          }
+        | {
+            items?:
+              | {
+                  media: number | Media;
+                  content?:
+                    | (
+                        | {
+                            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+                            headline: string;
+                            align?: ('left' | 'center' | 'right') | null;
+                            uppercase?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'headline';
+                          }
+                        | {
+                            richText?: {
+                              root: {
+                                type: string;
+                                children: {
+                                  type: any;
+                                  version: number;
+                                  [k: string]: unknown;
+                                }[];
+                                direction: ('ltr' | 'rtl') | null;
+                                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                                indent: number;
+                                version: number;
+                              };
+                              [k: string]: unknown;
+                            } | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'richText';
+                          }
+                        | {
+                            label: string;
+                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            page?: (number | null) | Page;
+                            url?: string | null;
+                            phone?: string | null;
+                            email?: string | null;
+                            appearance?: ('default' | 'outline' | 'ghost') | null;
+                            color?: ('primary' | 'white' | 'black') | null;
+                            align?: ('left' | 'center' | 'right') | null;
+                            target?: boolean | null;
+                            id?: string | null;
+                            blockName?: string | null;
+                            blockType: 'button';
+                          }
+                      )[]
+                    | null;
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'alternatingContent';
+          }
+        | {
+            media: number | Media;
+            size?: ('25' | '33' | '50' | '75' | '100') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mediaBlock';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
+        | {
+            label: string;
+            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            page?: (number | null) | Page;
+            url?: string | null;
+            phone?: string | null;
+            email?: string | null;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            target?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'button';
+          }
+        | {
+            spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'spacer';
+          }
+        | {
+            location?: {
+              street?: string | null;
+              houseNumber?: string | null;
+              zipcode?: string | null;
+              city?: string | null;
+              country?: string | null;
+              latitude?: number | null;
+              longitude?: number | null;
+            };
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'googleMap';
+          }
+        | {
+            form: number | Form;
+            enableIntro?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'formBlock';
+          }
+        | {
+            useGlobal?: boolean | null;
+            address?: {
+              street?: string | null;
+              city?: string | null;
+              zip?: string | null;
+              country?: string | null;
+            };
+            phone?: string | null;
+            email?: string | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'contactData';
+          }
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            links?:
+              | {
+                  link: {
+                    type?: ('reference' | 'custom') | null;
+                    newTab?: boolean | null;
+                    reference?:
+                      | ({
+                          relationTo: 'pages';
+                          value: number | Page;
+                        } | null)
+                      | ({
+                          relationTo: 'posts';
+                          value: number | Post;
+                        } | null);
+                    url?: string | null;
+                    label: string;
+                    /**
+                     * Choose how the link should be rendered.
+                     */
+                    appearance?: ('default' | 'outline') | null;
+                  };
+                  id?: string | null;
+                }[]
+              | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'cta';
+          }
+        | {
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'jobList';
+          }
+      )[]
+    | null;
+  gap: '0' | '4' | '6' | '8' | '12' | '16';
+  spaceY: '0' | '4' | '6' | '8' | '12' | '16' | '20' | '24';
+  spaceMobile: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  spaceTablet: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  spaceDesktop: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  reverse: boolean;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'container60';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Containerless".
+ */
+export interface Containerless {
+  content?:
+    | (
+        | {
+            type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+            headline: string;
+            align?: ('left' | 'center' | 'right') | null;
+            uppercase?: boolean | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'headline';
+          }
+        | AlternatingContent
+        | {
+            media: number | Media;
+            size?: ('25' | '33' | '50' | '75' | '100') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'mediaBlock';
+          }
+        | RichText
+        | Button
+        | Spacer
+        | GoogleMap
+        | FormBlock
+        | ContactData
+        | CallToActionBlock
+        | JobList
+        | ParallaxCTABlock
+      )[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'containerless';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "AlternatingContent".
+ */
+export interface AlternatingContent {
+  items?:
+    | {
+        media: number | Media;
+        content?:
+          | (
+              | Headline
+              | {
+                  richText?: {
+                    root: {
+                      type: string;
+                      children: {
+                        type: any;
+                        version: number;
+                        [k: string]: unknown;
+                      }[];
+                      direction: ('ltr' | 'rtl') | null;
+                      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                      indent: number;
+                      version: number;
+                    };
+                    [k: string]: unknown;
+                  } | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'richText';
+                }
+              | {
+                  label: string;
+                  type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                  page?: (number | null) | Page;
+                  url?: string | null;
+                  phone?: string | null;
+                  email?: string | null;
+                  appearance?: ('default' | 'outline' | 'ghost') | null;
+                  color?: ('primary' | 'white' | 'black') | null;
+                  align?: ('left' | 'center' | 'right') | null;
+                  target?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'button';
+                }
+            )[]
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'alternatingContent';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Headline".
+ */
+export interface Headline {
+  type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+  headline: string;
+  align?: ('left' | 'center' | 'right') | null;
+  uppercase?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'headline';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichText".
+ */
+export interface RichText {
+  richText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'richText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Button".
+ */
+export interface Button {
+  label: string;
+  type?: ('internal' | 'external' | 'phone' | 'email') | null;
+  page?: (number | null) | Page;
+  url?: string | null;
+  phone?: string | null;
+  email?: string | null;
+  appearance?: ('default' | 'outline' | 'ghost') | null;
+  color?: ('primary' | 'white' | 'black') | null;
+  align?: ('left' | 'center' | 'right') | null;
+  target?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'button';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Spacer".
+ */
+export interface Spacer {
+  spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'spacer';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GoogleMap".
+ */
+export interface GoogleMap {
+  location?: {
+    street?: string | null;
+    houseNumber?: string | null;
+    zipcode?: string | null;
+    city?: string | null;
+    country?: string | null;
+    latitude?: number | null;
+    longitude?: number | null;
+  };
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'googleMap';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FormBlock".
+ */
+export interface FormBlock {
+  form: number | Form;
+  enableIntro?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'formBlock';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ContactData".
  */
 export interface ContactData {
@@ -866,166 +2401,6 @@ export interface JobList {
   id?: string | null;
   blockName?: string | null;
   blockType: 'jobList';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "Container50_50".
- */
-export interface Container50_50 {
-  leftContent?:
-    | (
-        | Headline
-        | AlternatingContent
-        | MediaBlock
-        | RichText
-        | Button
-        | Spacer
-        | GoogleMap
-        | FormBlock
-        | ContactData
-        | CallToActionBlock
-        | JobList
-      )[]
-    | null;
-  rightContent?:
-    | (
-        | Headline
-        | AlternatingContent
-        | MediaBlock
-        | RichText
-        | Button
-        | Spacer
-        | GoogleMap
-        | FormBlock
-        | ContactData
-        | CallToActionBlock
-        | JobList
-      )[]
-    | null;
-  gap: '0' | '4' | '6' | '8' | '12' | '16';
-  spaceY: '0' | '4' | '6' | '8' | '12' | '16' | '20' | '24';
-  spaceMobile: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
-  spaceTablet: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
-  spaceDesktop: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
-  reverse: boolean;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'container50';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "Container70_30".
- */
-export interface Container70_30 {
-  leftContent?:
-    | (
-        | Headline
-        | AlternatingContent
-        | MediaBlock
-        | RichText
-        | Button
-        | Spacer
-        | GoogleMap
-        | FormBlock
-        | ContactData
-        | CallToActionBlock
-        | JobList
-      )[]
-    | null;
-  rightContent?:
-    | (
-        | Headline
-        | AlternatingContent
-        | MediaBlock
-        | RichText
-        | Button
-        | Spacer
-        | GoogleMap
-        | FormBlock
-        | ContactData
-        | CallToActionBlock
-        | JobList
-      )[]
-    | null;
-  gap: '0' | '4' | '6' | '8' | '12' | '16';
-  spaceY: '0' | '4' | '6' | '8' | '12' | '16' | '20' | '24';
-  spaceMobile: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
-  spaceTablet: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
-  spaceDesktop: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
-  reverse: boolean;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'container70';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "Container60_40".
- */
-export interface Container60_40 {
-  leftContent?:
-    | (
-        | Headline
-        | AlternatingContent
-        | MediaBlock
-        | RichText
-        | Button
-        | Spacer
-        | GoogleMap
-        | FormBlock
-        | ContactData
-        | CallToActionBlock
-        | JobList
-      )[]
-    | null;
-  rightContent?:
-    | (
-        | Headline
-        | AlternatingContent
-        | MediaBlock
-        | RichText
-        | Button
-        | Spacer
-        | GoogleMap
-        | FormBlock
-        | ContactData
-        | CallToActionBlock
-        | JobList
-      )[]
-    | null;
-  gap: '0' | '4' | '6' | '8' | '12' | '16';
-  spaceY: '0' | '4' | '6' | '8' | '12' | '16' | '20' | '24';
-  spaceMobile: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
-  spaceTablet: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
-  spaceDesktop: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
-  reverse: boolean;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'container60';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "Containerless".
- */
-export interface Containerless {
-  content?:
-    | (
-        | Headline
-        | AlternatingContent
-        | MediaBlock
-        | RichText
-        | Button
-        | Spacer
-        | GoogleMap
-        | FormBlock
-        | ContactData
-        | CallToActionBlock
-        | JobList
-        | ParallaxCTABlock
-      )[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'containerless';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2790,6 +4165,16 @@ export interface PayloadJobsStatsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "collections_widget".
+ */
+export interface CollectionsWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "TaskBackup".
  */
 export interface TaskBackup {
@@ -2828,6 +4213,18 @@ export interface TaskSchedulePublish {
  */
 export interface WorkflowWeeklyBackup {
   input?: unknown;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "MediaBlock".
+ */
+export interface MediaBlock {
+  media: number | Media;
+  size?: ('25' | '33' | '50' | '75' | '100') | null;
+  align?: ('left' | 'center' | 'right') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'mediaBlock';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
