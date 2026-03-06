@@ -144,6 +144,8 @@
     "submittingForm": "Submitting form...",
     "formSubmittedSuccess": "Form submitted successfully!",
     "internalServerError": "Internal Server Error",
-    "somethingWentWrong": "Something went wrong. Please try again."
+    "somethingWentWrong": "Something went wrong. Please try again.",
+    "fieldRequired": "This field is required.",
+    "invalidEmail": "Please enter a valid email address."
   }
 }

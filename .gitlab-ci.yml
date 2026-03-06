@@ -17,6 +17,7 @@ before_script:
   - cp .env.example .env
   # Login into Docker registry:
   - docker login -u $CI_REGISTRY_USER -p $CI_REGISTRY_PASSWORD "$CI_REGISTRY"
+  - echo "$GDRIVE_SERVICE_SECRETS_JSON" > service-secrets.json
 
 build:
   stage: build

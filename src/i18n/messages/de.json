@@ -145,6 +145,8 @@
     "submittingForm": "Formular wird gesendet...",
     "formSubmittedSuccess": "Formular erfolgreich gesendet!",
     "internalServerError": "Interner Serverfehler",
-    "somethingWentWrong": "Etwas ist schief gelaufen. Bitte versuchen Sie es erneut."
+    "somethingWentWrong": "Etwas ist schief gelaufen. Bitte versuchen Sie es erneut.",
+    "fieldRequired": "Dieses Feld ist ein Pflichtfeld.",
+    "invalidEmail": "Geben Sie bitte eine gültige E-Mail-Adresse ein."
   }
 }

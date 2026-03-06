@@ -23,82 +23,84 @@
   docker_volume:
     name: '{{ project_name }}_media_uploads'
 
-- name: Stop existing containers
-  docker_container:
-    name: '{{ project_name }}-postgres'
-    state: absent
-  ignore_errors: true
+- name: Deploy containers
+  block:
+    - name: Stop existing containers
+      docker_container:
+        name: '{{ project_name }}-postgres'
+        state: absent
+      ignore_errors: true
 
-- name: Stop existing payload container
-  docker_container:
-    name: '{{ project_name }}-payload'
-    state: absent
-  ignore_errors: true
+    - name: Stop existing payload container
+      docker_container:
+        name: '{{ project_name }}-payload'
+        state: absent
+      ignore_errors: true
 
-- name: Run postgres container
-  docker_container:
-    image: postgres:17.6
-    name: '{{ project_name }}-postgres'
-    env:
-      POSTGRES_USER: '{{ database_user }}'
-      POSTGRES_PASSWORD: '{{ database_password }}'
-      POSTGRES_DB: '{{ database_name }}'
-    restart_policy: always
-    memory: '512m'
-    log_driver: 'json-file'
-    log_options:
-      max-size: '100m'
-      max-file: '1'
-    volumes:
-      - '{{ project_name }}_postgres_data:/var/lib/postgresql/data'
-    networks:
-      - name: '{{ project_name }}_private'
-    healthcheck:
-      test: ['CMD-SHELL', 'pg_isready -U {{ database_user }}']
-      interval: 10s
-      timeout: 5s
-      retries: 5
+    - name: Run postgres container
+      docker_container:
+        image: postgres:17.6
+        name: '{{ project_name }}-postgres'
+        env:
+          POSTGRES_USER: '{{ database_user }}'
+          POSTGRES_PASSWORD: '{{ database_password }}'
+          POSTGRES_DB: '{{ database_name }}'
+        restart_policy: always
+        memory: '512m'
+        log_driver: 'json-file'
+        log_options:
+          max-size: '100m'
+          max-file: '1'
+        volumes:
+          - '{{ project_name }}_postgres_data:/var/lib/postgresql/data'
+        networks:
+          - name: '{{ project_name }}_private'
+        healthcheck:
+          test: ['CMD-SHELL', 'pg_isready -U {{ database_user }}']
+          interval: 10s
+          timeout: 5s
+          retries: 5
 
-- name: Run payload container
-  docker_container:
-    image: '{{ docker_registry }}'
-    name: '{{ project_name }}-payload'
-    log_driver: 'json-file'
-    log_options:
-      max-size: '100m'
-      max-file: '1'
-    exposed_ports:
-      - '3000'
-    restart_policy: always
-    memory: '2048m'
-    networks:
-      - name: '{{ project_name }}_private'
-      - name: webproxy
-    volumes:
-      - '{{ project_name }}_media_uploads:/home/node/app/public/media'
-    env: '{{ web_app_env }}'
-    pull: true
+    - name: Run payload container
+      docker_container:
+        image: '{{ docker_registry }}'
+        name: '{{ project_name }}-payload'
+        log_driver: 'json-file'
+        log_options:
+          max-size: '100m'
+          max-file: '1'
+        exposed_ports:
+          - '3000'
+        restart_policy: always
+        memory: '2048m'
+        networks:
+          - name: '{{ project_name }}_private'
+          - name: webproxy
+        volumes:
+          - '{{ project_name }}_media_uploads:/home/node/app/public/media'
+        env: '{{ web_app_env }}'
+        pull: true
 
-- name: Conditionally run redirection container
-  docker_container:
-    name: '{{ project_name }}-redirect'
-    image: arbarwings/docker-web-redirect
-    env: '{{ redirect_env }}'
-    restart_policy: 'always'
-    memory: '16m'
-    networks:
-      - name: '{{ public_network }}'
-    log_driver: 'json-file'
-    log_options:
-      max-size: '100m'
-      max-file: '1'
-  when: use_redirect | default(false)
+    - name: Conditionally run redirection container
+      docker_container:
+        name: '{{ project_name }}-redirect'
+        image: arbarwings/docker-web-redirect
+        env: '{{ redirect_env }}'
+        restart_policy: 'always'
+        memory: '16m'
+        networks:
+          - name: '{{ public_network }}'
+        log_driver: 'json-file'
+        log_options:
+          max-size: '100m'
+          max-file: '1'
+      when: use_redirect | default(false)
 
-- name: Clean up unused Docker resources
-  docker_prune:
-    containers: yes
-    images: yes
-    networks: yes
-    volumes: yes
-    builder_cache: yes
-    timeout: 300
+    - name: Clean up unused Docker resources
+      docker_prune:
+        containers: yes
+        images: yes
+        networks: yes
+        volumes: no
+        builder_cache: yes
+        timeout: 300

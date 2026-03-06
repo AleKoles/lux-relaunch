@@ -1,6 +1,6 @@
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
-import { payloadCorePlugin } from '@luxmedien/payload-core'
+import { payloadCorePlugin, backupTask } from '@luxmedien/payload-core'
 import { defaultLexical } from '@luxmedien/payload-core/fields'
 import sharp from 'sharp'
 import path from 'path'
@@ -85,6 +85,22 @@ export default buildConfig({
         return authHeader === `Bearer ${process.env.CRON_SECRET}`
       },
     },
-    tasks: [],
+    tasks: [backupTask],
+    workflows: [
+      {
+        slug: 'weekly-backup',
+        label: 'Weekly Backup',
+        schedule: [
+          {
+            cron: '0 2 * * 0',
+            queue: 'default',
+          },
+        ],
+        inputSchema: [],
+        handler: async ({ tasks }) => {
+          await tasks.backup('1', {})
+        },
+      },
+    ],
   },
 })

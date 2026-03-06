@@ -70,6 +70,8 @@ COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
 
 COPY --from=builder --chown=nextjs:nodejs /app/src/migrations ./src/migrations
 
+COPY --from=builder --chown=nextjs:nodejs /app/service-secrets.json ./service-secrets.json
+
 COPY --chown=nextjs:nodejs ansible/commands/entrypoint.sh .
 COPY --chown=nextjs:nodejs ansible/commands/start.sh .
 
