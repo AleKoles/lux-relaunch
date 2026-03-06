@@ -8,6 +8,7 @@ import { buildConfig, PayloadRequest } from 'payload'
 import { fileURLToPath } from 'url'
 import { en } from '@payloadcms/translations/languages/en'
 import { de } from '@payloadcms/translations/languages/de'
+import { customTranslations } from '@luxmedien/payload-core/i18n'
 import { migrations } from './migrations/index'
 import { getServerSideURL } from './utilities/getURL'
 
@@ -21,6 +22,7 @@ export default buildConfig({
   i18n: {
     fallbackLanguage: 'en',
     supportedLanguages: { en, de },
+    translations: customTranslations,
   },
   admin: {
     components: {},
