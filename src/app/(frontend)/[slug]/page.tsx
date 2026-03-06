@@ -9,6 +9,7 @@ import { PayloadRedirects } from '../../../components/PayloadRedirects/index'
 import { LivePreviewListener } from '../../../components/LivePreviewListener/index'
 import { RenderHero } from '@luxmedien/ui/heroes'
 import { RenderLayouts } from '@luxmedien/ui/blocks/render-layouts'
+import { defaultBlockComponentMap } from '@luxmedien/ui/blocks/render-blocks'
 
 export async function generateStaticParams() {
   const payload = await getPayload({ config: configPromise })
@@ -50,7 +51,7 @@ export default async function Page({ params: paramsPromise }: Args) {
       {draft && <LivePreviewListener />}
 
       <RenderHero {...hero} />
-      <RenderLayouts blocks={layout} />
+      <RenderLayouts blocks={layout} blockMap={defaultBlockComponentMap} />
     </main>
   )
 }
