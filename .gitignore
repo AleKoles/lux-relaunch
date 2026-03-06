@@ -36,3 +36,6 @@ service-secrets.json
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# static files
+public/media
