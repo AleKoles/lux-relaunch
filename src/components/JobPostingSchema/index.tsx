@@ -1,5 +1,5 @@
-import type { JobSchemaData, ConfigurationSchemaData } from '@/utilities/generateJobPostingSchema.js'
-import { generateJobPostingSchema } from '@/utilities/generateJobPostingSchema.js'
+import type { JobSchemaData, ConfigurationSchemaData } from '@/utilities/generateJobPostingSchema'
+import { generateJobPostingSchema } from '@/utilities/generateJobPostingSchema'
 
 type Props = {
   job: JobSchemaData | null
