@@ -73,6 +73,7 @@ export interface Config {
     media: Media;
     categories: Category;
     users: User;
+    'api-keys': ApiKey;
     redirects: Redirect;
     forms: Form;
     'form-submissions': FormSubmission;
@@ -91,6 +92,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
+    'api-keys': ApiKeysSelect<false> | ApiKeysSelect<true>;
     redirects: RedirectsSelect<false> | RedirectsSelect<true>;
     forms: FormsSelect<false> | FormsSelect<true>;
     'form-submissions': FormSubmissionsSelect<false> | FormSubmissionsSelect<true>;
@@ -205,7 +207,18 @@ export interface Page {
     darkenImage?: boolean | null;
     imagePosition?: ('left' | 'right') | null;
   };
-  layout?: (Container | Container50_50 | Container70_30 | Container60_40 | Containerless)[] | null;
+  layout?:
+    | (
+        | Container
+        | Container50_50
+        | Container70_30
+        | Container60_40
+        | Containerless
+        | TemplateHeadline
+        | TemplateHeadlineRichText
+        | TemplateParallaxCta
+      )[]
+    | null;
   meta?: {
     title?: string | null;
     /**
@@ -213,6 +226,14 @@ export interface Page {
      */
     image?: (number | null) | Media;
     description?: string | null;
+    /**
+     * Prevents search engines from indexing this page
+     */
+    noindex?: boolean | null;
+    /**
+     * Prevents search engines from following links on this page
+     */
+    nofollow?: boolean | null;
   };
   publishedAt?: string | null;
   slug?: string | null;
@@ -264,6 +285,14 @@ export interface Post {
      */
     image?: (number | null) | Media;
     description?: string | null;
+    /**
+     * Prevents search engines from indexing this page
+     */
+    noindex?: boolean | null;
+    /**
+     * Prevents search engines from following links on this page
+     */
+    nofollow?: boolean | null;
   };
   publishedAt?: string | null;
   authors?: (number | User)[] | null;
@@ -520,11 +549,12 @@ export interface Container {
                           }
                         | {
                             label: string;
-                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
                             page?: (number | null) | Page;
                             url?: string | null;
                             phone?: string | null;
                             email?: string | null;
+                            form?: (number | null) | Form;
                             appearance?: ('default' | 'outline' | 'ghost') | null;
                             color?: ('primary' | 'white' | 'black') | null;
                             align?: ('left' | 'center' | 'right') | null;
@@ -572,11 +602,12 @@ export interface Container {
           }
         | {
             label: string;
-            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
             page?: (number | null) | Page;
             url?: string | null;
             phone?: string | null;
             email?: string | null;
+            form?: (number | null) | Form;
             appearance?: ('default' | 'outline' | 'ghost') | null;
             color?: ('primary' | 'white' | 'black') | null;
             align?: ('left' | 'center' | 'right') | null;
@@ -584,6 +615,19 @@ export interface Container {
             id?: string | null;
             blockName?: string | null;
             blockType: 'button';
+          }
+        | {
+            label: string;
+            /**
+             * The DOM id of the element to scroll to
+             */
+            targetId: string;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'scrollButton';
           }
         | {
             spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
@@ -645,7 +689,7 @@ export interface Container {
             links?:
               | {
                   link: {
-                    type?: ('reference' | 'custom') | null;
+                    type?: ('reference' | 'custom' | 'form') | null;
                     newTab?: boolean | null;
                     reference?:
                       | ({
@@ -657,6 +701,7 @@ export interface Container {
                           value: number | Post;
                         } | null);
                     url?: string | null;
+                    form?: (number | null) | Form;
                     label: string;
                     /**
                      * Choose how the link should be rendered.
@@ -677,6 +722,10 @@ export interface Container {
           }
       )[]
     | null;
+  /**
+   * Optional ID for scroll-to-target buttons
+   */
+  anchorId?: string | null;
   gap: '0' | '4' | '6' | '8' | '12' | '16';
   spaceY: '0' | '4' | '6' | '8' | '12' | '16' | '20' | '24';
   spaceMobile: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
@@ -915,11 +964,12 @@ export interface Container50_50 {
                           }
                         | {
                             label: string;
-                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
                             page?: (number | null) | Page;
                             url?: string | null;
                             phone?: string | null;
                             email?: string | null;
+                            form?: (number | null) | Form;
                             appearance?: ('default' | 'outline' | 'ghost') | null;
                             color?: ('primary' | 'white' | 'black') | null;
                             align?: ('left' | 'center' | 'right') | null;
@@ -967,11 +1017,12 @@ export interface Container50_50 {
           }
         | {
             label: string;
-            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
             page?: (number | null) | Page;
             url?: string | null;
             phone?: string | null;
             email?: string | null;
+            form?: (number | null) | Form;
             appearance?: ('default' | 'outline' | 'ghost') | null;
             color?: ('primary' | 'white' | 'black') | null;
             align?: ('left' | 'center' | 'right') | null;
@@ -979,6 +1030,19 @@ export interface Container50_50 {
             id?: string | null;
             blockName?: string | null;
             blockType: 'button';
+          }
+        | {
+            label: string;
+            /**
+             * The DOM id of the element to scroll to
+             */
+            targetId: string;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'scrollButton';
           }
         | {
             spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
@@ -1040,7 +1104,7 @@ export interface Container50_50 {
             links?:
               | {
                   link: {
-                    type?: ('reference' | 'custom') | null;
+                    type?: ('reference' | 'custom' | 'form') | null;
                     newTab?: boolean | null;
                     reference?:
                       | ({
@@ -1052,6 +1116,7 @@ export interface Container50_50 {
                           value: number | Post;
                         } | null);
                     url?: string | null;
+                    form?: (number | null) | Form;
                     label: string;
                     /**
                      * Choose how the link should be rendered.
@@ -1120,11 +1185,12 @@ export interface Container50_50 {
                           }
                         | {
                             label: string;
-                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
                             page?: (number | null) | Page;
                             url?: string | null;
                             phone?: string | null;
                             email?: string | null;
+                            form?: (number | null) | Form;
                             appearance?: ('default' | 'outline' | 'ghost') | null;
                             color?: ('primary' | 'white' | 'black') | null;
                             align?: ('left' | 'center' | 'right') | null;
@@ -1172,11 +1238,12 @@ export interface Container50_50 {
           }
         | {
             label: string;
-            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
             page?: (number | null) | Page;
             url?: string | null;
             phone?: string | null;
             email?: string | null;
+            form?: (number | null) | Form;
             appearance?: ('default' | 'outline' | 'ghost') | null;
             color?: ('primary' | 'white' | 'black') | null;
             align?: ('left' | 'center' | 'right') | null;
@@ -1184,6 +1251,19 @@ export interface Container50_50 {
             id?: string | null;
             blockName?: string | null;
             blockType: 'button';
+          }
+        | {
+            label: string;
+            /**
+             * The DOM id of the element to scroll to
+             */
+            targetId: string;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'scrollButton';
           }
         | {
             spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
@@ -1245,7 +1325,7 @@ export interface Container50_50 {
             links?:
               | {
                   link: {
-                    type?: ('reference' | 'custom') | null;
+                    type?: ('reference' | 'custom' | 'form') | null;
                     newTab?: boolean | null;
                     reference?:
                       | ({
@@ -1257,6 +1337,7 @@ export interface Container50_50 {
                           value: number | Post;
                         } | null);
                     url?: string | null;
+                    form?: (number | null) | Form;
                     label: string;
                     /**
                      * Choose how the link should be rendered.
@@ -1277,6 +1358,10 @@ export interface Container50_50 {
           }
       )[]
     | null;
+  /**
+   * Optional ID for scroll-to-target buttons
+   */
+  anchorId?: string | null;
   gap: '0' | '4' | '6' | '8' | '12' | '16';
   spaceY: '0' | '4' | '6' | '8' | '12' | '16' | '20' | '24';
   spaceMobile: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
@@ -1340,11 +1425,12 @@ export interface Container70_30 {
                           }
                         | {
                             label: string;
-                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
                             page?: (number | null) | Page;
                             url?: string | null;
                             phone?: string | null;
                             email?: string | null;
+                            form?: (number | null) | Form;
                             appearance?: ('default' | 'outline' | 'ghost') | null;
                             color?: ('primary' | 'white' | 'black') | null;
                             align?: ('left' | 'center' | 'right') | null;
@@ -1392,11 +1478,12 @@ export interface Container70_30 {
           }
         | {
             label: string;
-            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
             page?: (number | null) | Page;
             url?: string | null;
             phone?: string | null;
             email?: string | null;
+            form?: (number | null) | Form;
             appearance?: ('default' | 'outline' | 'ghost') | null;
             color?: ('primary' | 'white' | 'black') | null;
             align?: ('left' | 'center' | 'right') | null;
@@ -1404,6 +1491,19 @@ export interface Container70_30 {
             id?: string | null;
             blockName?: string | null;
             blockType: 'button';
+          }
+        | {
+            label: string;
+            /**
+             * The DOM id of the element to scroll to
+             */
+            targetId: string;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'scrollButton';
           }
         | {
             spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
@@ -1465,7 +1565,7 @@ export interface Container70_30 {
             links?:
               | {
                   link: {
-                    type?: ('reference' | 'custom') | null;
+                    type?: ('reference' | 'custom' | 'form') | null;
                     newTab?: boolean | null;
                     reference?:
                       | ({
@@ -1477,6 +1577,7 @@ export interface Container70_30 {
                           value: number | Post;
                         } | null);
                     url?: string | null;
+                    form?: (number | null) | Form;
                     label: string;
                     /**
                      * Choose how the link should be rendered.
@@ -1545,11 +1646,12 @@ export interface Container70_30 {
                           }
                         | {
                             label: string;
-                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
                             page?: (number | null) | Page;
                             url?: string | null;
                             phone?: string | null;
                             email?: string | null;
+                            form?: (number | null) | Form;
                             appearance?: ('default' | 'outline' | 'ghost') | null;
                             color?: ('primary' | 'white' | 'black') | null;
                             align?: ('left' | 'center' | 'right') | null;
@@ -1597,11 +1699,12 @@ export interface Container70_30 {
           }
         | {
             label: string;
-            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
             page?: (number | null) | Page;
             url?: string | null;
             phone?: string | null;
             email?: string | null;
+            form?: (number | null) | Form;
             appearance?: ('default' | 'outline' | 'ghost') | null;
             color?: ('primary' | 'white' | 'black') | null;
             align?: ('left' | 'center' | 'right') | null;
@@ -1609,6 +1712,19 @@ export interface Container70_30 {
             id?: string | null;
             blockName?: string | null;
             blockType: 'button';
+          }
+        | {
+            label: string;
+            /**
+             * The DOM id of the element to scroll to
+             */
+            targetId: string;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'scrollButton';
           }
         | {
             spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
@@ -1670,7 +1786,7 @@ export interface Container70_30 {
             links?:
               | {
                   link: {
-                    type?: ('reference' | 'custom') | null;
+                    type?: ('reference' | 'custom' | 'form') | null;
                     newTab?: boolean | null;
                     reference?:
                       | ({
@@ -1682,6 +1798,7 @@ export interface Container70_30 {
                           value: number | Post;
                         } | null);
                     url?: string | null;
+                    form?: (number | null) | Form;
                     label: string;
                     /**
                      * Choose how the link should be rendered.
@@ -1702,6 +1819,10 @@ export interface Container70_30 {
           }
       )[]
     | null;
+  /**
+   * Optional ID for scroll-to-target buttons
+   */
+  anchorId?: string | null;
   gap: '0' | '4' | '6' | '8' | '12' | '16';
   spaceY: '0' | '4' | '6' | '8' | '12' | '16' | '20' | '24';
   spaceMobile: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
@@ -1765,11 +1886,12 @@ export interface Container60_40 {
                           }
                         | {
                             label: string;
-                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
                             page?: (number | null) | Page;
                             url?: string | null;
                             phone?: string | null;
                             email?: string | null;
+                            form?: (number | null) | Form;
                             appearance?: ('default' | 'outline' | 'ghost') | null;
                             color?: ('primary' | 'white' | 'black') | null;
                             align?: ('left' | 'center' | 'right') | null;
@@ -1817,11 +1939,12 @@ export interface Container60_40 {
           }
         | {
             label: string;
-            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
             page?: (number | null) | Page;
             url?: string | null;
             phone?: string | null;
             email?: string | null;
+            form?: (number | null) | Form;
             appearance?: ('default' | 'outline' | 'ghost') | null;
             color?: ('primary' | 'white' | 'black') | null;
             align?: ('left' | 'center' | 'right') | null;
@@ -1829,6 +1952,19 @@ export interface Container60_40 {
             id?: string | null;
             blockName?: string | null;
             blockType: 'button';
+          }
+        | {
+            label: string;
+            /**
+             * The DOM id of the element to scroll to
+             */
+            targetId: string;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'scrollButton';
           }
         | {
             spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
@@ -1890,7 +2026,7 @@ export interface Container60_40 {
             links?:
               | {
                   link: {
-                    type?: ('reference' | 'custom') | null;
+                    type?: ('reference' | 'custom' | 'form') | null;
                     newTab?: boolean | null;
                     reference?:
                       | ({
@@ -1902,6 +2038,7 @@ export interface Container60_40 {
                           value: number | Post;
                         } | null);
                     url?: string | null;
+                    form?: (number | null) | Form;
                     label: string;
                     /**
                      * Choose how the link should be rendered.
@@ -1970,11 +2107,12 @@ export interface Container60_40 {
                           }
                         | {
                             label: string;
-                            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
                             page?: (number | null) | Page;
                             url?: string | null;
                             phone?: string | null;
                             email?: string | null;
+                            form?: (number | null) | Form;
                             appearance?: ('default' | 'outline' | 'ghost') | null;
                             color?: ('primary' | 'white' | 'black') | null;
                             align?: ('left' | 'center' | 'right') | null;
@@ -2022,11 +2160,12 @@ export interface Container60_40 {
           }
         | {
             label: string;
-            type?: ('internal' | 'external' | 'phone' | 'email') | null;
+            type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
             page?: (number | null) | Page;
             url?: string | null;
             phone?: string | null;
             email?: string | null;
+            form?: (number | null) | Form;
             appearance?: ('default' | 'outline' | 'ghost') | null;
             color?: ('primary' | 'white' | 'black') | null;
             align?: ('left' | 'center' | 'right') | null;
@@ -2034,6 +2173,19 @@ export interface Container60_40 {
             id?: string | null;
             blockName?: string | null;
             blockType: 'button';
+          }
+        | {
+            label: string;
+            /**
+             * The DOM id of the element to scroll to
+             */
+            targetId: string;
+            appearance?: ('default' | 'outline' | 'ghost') | null;
+            color?: ('primary' | 'white' | 'black') | null;
+            align?: ('left' | 'center' | 'right') | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'scrollButton';
           }
         | {
             spacing?: ('16px' | '32px' | '48px' | '64px' | '80px') | null;
@@ -2095,7 +2247,7 @@ export interface Container60_40 {
             links?:
               | {
                   link: {
-                    type?: ('reference' | 'custom') | null;
+                    type?: ('reference' | 'custom' | 'form') | null;
                     newTab?: boolean | null;
                     reference?:
                       | ({
@@ -2107,6 +2259,7 @@ export interface Container60_40 {
                           value: number | Post;
                         } | null);
                     url?: string | null;
+                    form?: (number | null) | Form;
                     label: string;
                     /**
                      * Choose how the link should be rendered.
@@ -2127,6 +2280,10 @@ export interface Container60_40 {
           }
       )[]
     | null;
+  /**
+   * Optional ID for scroll-to-target buttons
+   */
+  anchorId?: string | null;
   gap: '0' | '4' | '6' | '8' | '12' | '16';
   spaceY: '0' | '4' | '6' | '8' | '12' | '16' | '20' | '24';
   spaceMobile: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
@@ -2162,17 +2319,63 @@ export interface Containerless {
             blockName?: string | null;
             blockType: 'mediaBlock';
           }
-        | RichText
+        | {
+            richText?: {
+              root: {
+                type: string;
+                children: {
+                  type: any;
+                  version: number;
+                  [k: string]: unknown;
+                }[];
+                direction: ('ltr' | 'rtl') | null;
+                format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+                indent: number;
+                version: number;
+              };
+              [k: string]: unknown;
+            } | null;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'richText';
+          }
         | Button
+        | ScrollButton
         | Spacer
         | GoogleMap
         | FormBlock
         | ContactData
         | CallToActionBlock
         | JobList
-        | ParallaxCTABlock
+        | {
+            image: number | Media;
+            title: string;
+            description?: string | null;
+            phone?: string | null;
+            /**
+             * Leave empty to use the phone number as label
+             */
+            phoneLabel?: string | null;
+            email?: string | null;
+            /**
+             * Leave empty to use the email address as label
+             */
+            emailLabel?: string | null;
+            label: string;
+            type?: ('internal' | 'external' | 'form') | null;
+            page?: (number | null) | Page;
+            url?: string | null;
+            form?: (number | null) | Form;
+            id?: string | null;
+            blockName?: string | null;
+            blockType: 'parallaxCta';
+          }
       )[]
     | null;
+  /**
+   * Optional ID for scroll-to-target buttons
+   */
+  anchorId?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'containerless';
@@ -2187,7 +2390,15 @@ export interface AlternatingContent {
         media: number | Media;
         content?:
           | (
-              | Headline
+              | {
+                  type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+                  headline: string;
+                  align?: ('left' | 'center' | 'right') | null;
+                  uppercase?: boolean | null;
+                  id?: string | null;
+                  blockName?: string | null;
+                  blockType: 'headline';
+                }
               | {
                   richText?: {
                     root: {
@@ -2210,11 +2421,12 @@ export interface AlternatingContent {
                 }
               | {
                   label: string;
-                  type?: ('internal' | 'external' | 'phone' | 'email') | null;
+                  type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
                   page?: (number | null) | Page;
                   url?: string | null;
                   phone?: string | null;
                   email?: string | null;
+                  form?: (number | null) | Form;
                   appearance?: ('default' | 'outline' | 'ghost') | null;
                   color?: ('primary' | 'white' | 'black') | null;
                   align?: ('left' | 'center' | 'right') | null;
@@ -2234,52 +2446,16 @@ export interface AlternatingContent {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "Headline".
- */
-export interface Headline {
-  type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
-  headline: string;
-  align?: ('left' | 'center' | 'right') | null;
-  uppercase?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'headline';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "RichText".
- */
-export interface RichText {
-  richText?: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  } | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'richText';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "Button".
  */
 export interface Button {
   label: string;
-  type?: ('internal' | 'external' | 'phone' | 'email') | null;
+  type?: ('internal' | 'external' | 'phone' | 'email' | 'form') | null;
   page?: (number | null) | Page;
   url?: string | null;
   phone?: string | null;
   email?: string | null;
+  form?: (number | null) | Form;
   appearance?: ('default' | 'outline' | 'ghost') | null;
   color?: ('primary' | 'white' | 'black') | null;
   align?: ('left' | 'center' | 'right') | null;
@@ -2287,6 +2463,23 @@ export interface Button {
   id?: string | null;
   blockName?: string | null;
   blockType: 'button';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ScrollButton".
+ */
+export interface ScrollButton {
+  label: string;
+  /**
+   * The DOM id of the element to scroll to
+   */
+  targetId: string;
+  appearance?: ('default' | 'outline' | 'ghost') | null;
+  color?: ('primary' | 'white' | 'black') | null;
+  align?: ('left' | 'center' | 'right') | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'scrollButton';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2368,7 +2561,7 @@ export interface CallToActionBlock {
   links?:
     | {
         link: {
-          type?: ('reference' | 'custom') | null;
+          type?: ('reference' | 'custom' | 'form') | null;
           newTab?: boolean | null;
           reference?:
             | ({
@@ -2380,6 +2573,7 @@ export interface CallToActionBlock {
                 value: number | Post;
               } | null);
           url?: string | null;
+          form?: (number | null) | Form;
           label: string;
           /**
            * Choose how the link should be rendered.
@@ -2404,6 +2598,105 @@ export interface JobList {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TemplateHeadline".
+ */
+export interface TemplateHeadline {
+  content?:
+    | {
+        type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+        headline: string;
+        align?: ('left' | 'center' | 'right') | null;
+        uppercase?: boolean | null;
+        id?: string | null;
+        blockName?: string | null;
+        blockType: 'headline';
+      }[]
+    | null;
+  /**
+   * Optional ID for scroll-to-target buttons
+   */
+  anchorId?: string | null;
+  gap: '0' | '4' | '6' | '8' | '12' | '16';
+  spaceY: '0' | '4' | '6' | '8' | '12' | '16' | '20' | '24';
+  spaceMobile: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  spaceTablet: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  spaceDesktop: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'tplHeadline';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TemplateHeadlineRichText".
+ */
+export interface TemplateHeadlineRichText {
+  content?: (Headline | RichText)[] | null;
+  /**
+   * Optional ID for scroll-to-target buttons
+   */
+  anchorId?: string | null;
+  gap: '0' | '4' | '6' | '8' | '12' | '16';
+  spaceY: '0' | '4' | '6' | '8' | '12' | '16' | '20' | '24';
+  spaceMobile: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  spaceTablet: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  spaceDesktop: '1' | '2' | '3' | '4' | '5' | '6' | '7' | '8' | '9' | '10' | '11' | '12';
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'tplHeadlineRichText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "Headline".
+ */
+export interface Headline {
+  type?: ('h2' | 'h3' | 'h4' | 'h5' | 'h6') | null;
+  headline: string;
+  align?: ('left' | 'center' | 'right') | null;
+  uppercase?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'headline';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "RichText".
+ */
+export interface RichText {
+  richText?: {
+    root: {
+      type: string;
+      children: {
+        type: any;
+        version: number;
+        [k: string]: unknown;
+      }[];
+      direction: ('ltr' | 'rtl') | null;
+      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+      indent: number;
+      version: number;
+    };
+    [k: string]: unknown;
+  } | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'richText';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TemplateParallaxCta".
+ */
+export interface TemplateParallaxCta {
+  content?: ParallaxCTABlock[] | null;
+  /**
+   * Optional ID for scroll-to-target buttons
+   */
+  anchorId?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'tplParallaxCta';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "ParallaxCTABlock".
  */
 export interface ParallaxCTABlock {
@@ -2421,9 +2714,10 @@ export interface ParallaxCTABlock {
    */
   emailLabel?: string | null;
   label: string;
-  type?: ('internal' | 'external' | 'phone' | 'email') | null;
+  type?: ('internal' | 'external' | 'form') | null;
   page?: (number | null) | Page;
   url?: string | null;
+  form?: (number | null) | Form;
   id?: string | null;
   blockName?: string | null;
   blockType: 'parallaxCta';
@@ -2566,6 +2860,14 @@ export interface Job {
      */
     image?: (number | null) | Media;
     description?: string | null;
+    /**
+     * Prevents search engines from indexing this page
+     */
+    noindex?: boolean | null;
+    /**
+     * Prevents search engines from following links on this page
+     */
+    nofollow?: boolean | null;
   };
   publishedAt?: string | null;
   slug?: string | null;
@@ -2573,6 +2875,37 @@ export interface Job {
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
+}
+/**
+ * Manage API keys for external integrations. Use the /api/api-keys/generate endpoint to create keys and receive the raw key value.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "api-keys".
+ */
+export interface ApiKey {
+  id: number;
+  /**
+   * A human-readable label, e.g. "n8n Production"
+   */
+  label: string;
+  /**
+   * SHA-256 hash of the API key. The raw key is shown only once at creation via the generate endpoint.
+   */
+  keyHash: string;
+  /**
+   * List of allowed origin domains or IP addresses. Use * to allow any origin.
+   */
+  allowedDomains: {
+    value: string;
+    id?: string | null;
+  }[];
+  /**
+   * Disable this key without deleting it.
+   */
+  isActive?: boolean | null;
+  lastUsedAt?: string | null;
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -2799,6 +3132,10 @@ export interface PayloadLockedDocument {
         value: number | User;
       } | null)
     | ({
+        relationTo: 'api-keys';
+        value: number | ApiKey;
+      } | null)
+    | ({
         relationTo: 'redirects';
         value: number | Redirect;
       } | null)
@@ -2895,6 +3232,9 @@ export interface PagesSelect<T extends boolean = true> {
         container70?: T | Container70_30Select<T>;
         container60?: T | Container60_40Select<T>;
         containerless?: T | ContainerlessSelect<T>;
+        tplHeadline?: T | TemplateHeadlineSelect<T>;
+        tplHeadlineRichText?: T | TemplateHeadlineRichTextSelect<T>;
+        tplParallaxCta?: T | TemplateParallaxCtaSelect<T>;
       };
   meta?:
     | T
@@ -2902,6 +3242,8 @@ export interface PagesSelect<T extends boolean = true> {
         title?: T;
         image?: T;
         description?: T;
+        noindex?: T;
+        nofollow?: T;
       };
   publishedAt?: T;
   slug?: T;
@@ -2934,6 +3276,7 @@ export interface ContainerSelect<T extends boolean = true> {
         mediaBlock?: T | MediaBlockSelect<T>;
         richText?: T | RichTextSelect<T>;
         button?: T | ButtonSelect<T>;
+        scrollButton?: T | ScrollButtonSelect<T>;
         spacer?: T | SpacerSelect<T>;
         googleMap?: T | GoogleMapSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
@@ -2941,6 +3284,7 @@ export interface ContainerSelect<T extends boolean = true> {
         cta?: T | CallToActionBlockSelect<T>;
         jobList?: T | JobListSelect<T>;
       };
+  anchorId?: T;
   gap?: T;
   spaceY?: T;
   spaceMobile?: T;
@@ -3002,6 +3346,7 @@ export interface ButtonSelect<T extends boolean = true> {
   url?: T;
   phone?: T;
   email?: T;
+  form?: T;
   appearance?: T;
   color?: T;
   align?: T;
@@ -3016,6 +3361,19 @@ export interface ButtonSelect<T extends boolean = true> {
 export interface MediaBlockSelect<T extends boolean = true> {
   media?: T;
   size?: T;
+  align?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ScrollButton_select".
+ */
+export interface ScrollButtonSelect<T extends boolean = true> {
+  label?: T;
+  targetId?: T;
+  appearance?: T;
+  color?: T;
   align?: T;
   id?: T;
   blockName?: T;
@@ -3093,6 +3451,7 @@ export interface CallToActionBlockSelect<T extends boolean = true> {
               newTab?: T;
               reference?: T;
               url?: T;
+              form?: T;
               label?: T;
               appearance?: T;
             };
@@ -3122,6 +3481,7 @@ export interface Container50_50Select<T extends boolean = true> {
         mediaBlock?: T | MediaBlockSelect<T>;
         richText?: T | RichTextSelect<T>;
         button?: T | ButtonSelect<T>;
+        scrollButton?: T | ScrollButtonSelect<T>;
         spacer?: T | SpacerSelect<T>;
         googleMap?: T | GoogleMapSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
@@ -3137,6 +3497,7 @@ export interface Container50_50Select<T extends boolean = true> {
         mediaBlock?: T | MediaBlockSelect<T>;
         richText?: T | RichTextSelect<T>;
         button?: T | ButtonSelect<T>;
+        scrollButton?: T | ScrollButtonSelect<T>;
         spacer?: T | SpacerSelect<T>;
         googleMap?: T | GoogleMapSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
@@ -3144,6 +3505,7 @@ export interface Container50_50Select<T extends boolean = true> {
         cta?: T | CallToActionBlockSelect<T>;
         jobList?: T | JobListSelect<T>;
       };
+  anchorId?: T;
   gap?: T;
   spaceY?: T;
   spaceMobile?: T;
@@ -3166,6 +3528,7 @@ export interface Container70_30Select<T extends boolean = true> {
         mediaBlock?: T | MediaBlockSelect<T>;
         richText?: T | RichTextSelect<T>;
         button?: T | ButtonSelect<T>;
+        scrollButton?: T | ScrollButtonSelect<T>;
         spacer?: T | SpacerSelect<T>;
         googleMap?: T | GoogleMapSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
@@ -3181,6 +3544,7 @@ export interface Container70_30Select<T extends boolean = true> {
         mediaBlock?: T | MediaBlockSelect<T>;
         richText?: T | RichTextSelect<T>;
         button?: T | ButtonSelect<T>;
+        scrollButton?: T | ScrollButtonSelect<T>;
         spacer?: T | SpacerSelect<T>;
         googleMap?: T | GoogleMapSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
@@ -3188,6 +3552,7 @@ export interface Container70_30Select<T extends boolean = true> {
         cta?: T | CallToActionBlockSelect<T>;
         jobList?: T | JobListSelect<T>;
       };
+  anchorId?: T;
   gap?: T;
   spaceY?: T;
   spaceMobile?: T;
@@ -3210,6 +3575,7 @@ export interface Container60_40Select<T extends boolean = true> {
         mediaBlock?: T | MediaBlockSelect<T>;
         richText?: T | RichTextSelect<T>;
         button?: T | ButtonSelect<T>;
+        scrollButton?: T | ScrollButtonSelect<T>;
         spacer?: T | SpacerSelect<T>;
         googleMap?: T | GoogleMapSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
@@ -3225,6 +3591,7 @@ export interface Container60_40Select<T extends boolean = true> {
         mediaBlock?: T | MediaBlockSelect<T>;
         richText?: T | RichTextSelect<T>;
         button?: T | ButtonSelect<T>;
+        scrollButton?: T | ScrollButtonSelect<T>;
         spacer?: T | SpacerSelect<T>;
         googleMap?: T | GoogleMapSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
@@ -3232,6 +3599,7 @@ export interface Container60_40Select<T extends boolean = true> {
         cta?: T | CallToActionBlockSelect<T>;
         jobList?: T | JobListSelect<T>;
       };
+  anchorId?: T;
   gap?: T;
   spaceY?: T;
   spaceMobile?: T;
@@ -3254,6 +3622,7 @@ export interface ContainerlessSelect<T extends boolean = true> {
         mediaBlock?: T | MediaBlockSelect<T>;
         richText?: T | RichTextSelect<T>;
         button?: T | ButtonSelect<T>;
+        scrollButton?: T | ScrollButtonSelect<T>;
         spacer?: T | SpacerSelect<T>;
         googleMap?: T | GoogleMapSelect<T>;
         formBlock?: T | FormBlockSelect<T>;
@@ -3262,6 +3631,7 @@ export interface ContainerlessSelect<T extends boolean = true> {
         jobList?: T | JobListSelect<T>;
         parallaxCta?: T | ParallaxCTABlockSelect<T>;
       };
+  anchorId?: T;
   id?: T;
   blockName?: T;
 }
@@ -3281,6 +3651,60 @@ export interface ParallaxCTABlockSelect<T extends boolean = true> {
   type?: T;
   page?: T;
   url?: T;
+  form?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TemplateHeadline_select".
+ */
+export interface TemplateHeadlineSelect<T extends boolean = true> {
+  content?:
+    | T
+    | {
+        headline?: T | HeadlineSelect<T>;
+      };
+  anchorId?: T;
+  gap?: T;
+  spaceY?: T;
+  spaceMobile?: T;
+  spaceTablet?: T;
+  spaceDesktop?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TemplateHeadlineRichText_select".
+ */
+export interface TemplateHeadlineRichTextSelect<T extends boolean = true> {
+  content?:
+    | T
+    | {
+        headline?: T | HeadlineSelect<T>;
+        richText?: T | RichTextSelect<T>;
+      };
+  anchorId?: T;
+  gap?: T;
+  spaceY?: T;
+  spaceMobile?: T;
+  spaceTablet?: T;
+  spaceDesktop?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TemplateParallaxCta_select".
+ */
+export interface TemplateParallaxCtaSelect<T extends boolean = true> {
+  content?:
+    | T
+    | {
+        parallaxCta?: T | ParallaxCTABlockSelect<T>;
+      };
+  anchorId?: T;
   id?: T;
   blockName?: T;
 }
@@ -3300,6 +3724,8 @@ export interface PostsSelect<T extends boolean = true> {
         title?: T;
         image?: T;
         description?: T;
+        noindex?: T;
+        nofollow?: T;
       };
   publishedAt?: T;
   authors?: T;
@@ -3376,6 +3802,8 @@ export interface JobsSelect<T extends boolean = true> {
         title?: T;
         image?: T;
         description?: T;
+        noindex?: T;
+        nofollow?: T;
       };
   publishedAt?: T;
   slug?: T;
@@ -3582,6 +4010,24 @@ export interface UsersSelect<T extends boolean = true> {
         createdAt?: T;
         expiresAt?: T;
       };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "api-keys_select".
+ */
+export interface ApiKeysSelect<T extends boolean = true> {
+  label?: T;
+  keyHash?: T;
+  allowedDomains?:
+    | T
+    | {
+        value?: T;
+        id?: T;
+      };
+  isActive?: T;
+  lastUsedAt?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
