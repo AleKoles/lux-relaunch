@@ -63,6 +63,7 @@ export default buildConfig({
       // Landing pages: disabled by default — opt in explicitly:
       // landingPages: { enabled: true },
       jobs: {}, // enabled by default
+      apiKeys: {}, // enables API keys collection + page ingest endpoints
       plugins: {
         search: { collections: ['posts'] },
         seo: {
