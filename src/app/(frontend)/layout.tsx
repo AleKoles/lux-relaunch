@@ -6,11 +6,13 @@ import { Providers } from '../../providers/index'
 import { mergeOpenGraph } from '../../utilities/mergeOpenGraph'
 import { getServerSideURL } from '../../utilities/getURL'
 import { getCachedGlobal } from '../../utilities/getGlobals'
+import { getTranslations } from 'next-intl/server'
 import { Header } from '../../components/Header/index'
 import { Footer } from '../../components/Footer/index'
 import { TrackingManager } from '@luxmedien/ui/tracking-manager'
 import type { TrackingConfig } from '@luxmedien/ui/tracking-manager'
 import { TransitionProvider } from '@luxmedien/ui/page-transition'
+import { CookieSettingsButton } from '@luxmedien/ui/cookie-consent'
 
 import './globals.css'
 import { Configuration } from '@/payload-types'
@@ -25,6 +27,7 @@ type Args = {
 
 export default async function RootLayout({ children }: Args) {
   const configuration: Configuration = await getCachedGlobal('configuration', 1)()
+  const t = await getTranslations()
   const favicon = configuration?.favicon
   const faviconUrl = favicon && typeof favicon !== 'number' && favicon.url ? favicon.url : ''
 
@@ -87,6 +90,7 @@ window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
             <Header />
             {children}
             <Footer />
+            <CookieSettingsButton label={t('cookie.settings.title')} />
           </TransitionProvider>
           {(trackingConfig.googleAnalyticsID || trackingConfig.metaPixelID) && (
             <TrackingManager config={trackingConfig} />
