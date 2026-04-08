@@ -2,10 +2,11 @@ import React from 'react'
 import { RenderLayouts as UIRenderLayouts } from '@luxmedien/ui/blocks/render-layouts'
 import type { RenderLayoutsProps } from '@luxmedien/ui/blocks/render-layouts'
 import JobListWrapper from './blocks/JobListWrapper'
+import FormBlockWrapper from './blocks/FormBlockWrapper'
 
 const globalBlockMap = {
   jobList: JobListWrapper,
-  // Future server-side data-fetching wrappers go here
+  formBlock: FormBlockWrapper,
 }
 
 type AppRenderLayoutsProps = Pick<RenderLayoutsProps, 'blocks' | 'components'>

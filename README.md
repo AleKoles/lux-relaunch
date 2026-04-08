@@ -190,3 +190,7 @@ See the [Troubleshooting Guide](../../docs/troubleshooting.md).
 - [Main Documentation](../../docs/README.md)
 - [Package Documentation](../../packages/payload-core/README.md)
 - [UI Components](../../packages/ui/README.md)
+
+  git subtree split --prefix=apps/web -b temp-web-template
+  git push web-template temp-web-template:main --force
+  git branch -D temp-web-template

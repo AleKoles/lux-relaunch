@@ -4,7 +4,7 @@ import { ThemeProvider } from './Theme/index'
 import { NextIntlClientProvider } from 'next-intl'
 import { getLocale, getMessages } from 'next-intl/server'
 import { Toaster } from 'sonner'
-import { CookieConsentProvider } from '@luxmedien/ui/cookie-consent'
+import { CookieConsentWrapper } from './CookieConsentWrapper'
 
 type ProvidersProps = {
   children: React.ReactNode
@@ -16,10 +16,10 @@ export const Providers: React.FC<ProvidersProps> = async ({ children }) => {
     <ThemeProvider>
       <HeaderThemeProvider>
         <NextIntlClientProvider messages={messages}>
-          <CookieConsentProvider locale={locale}>
+          <CookieConsentWrapper locale={locale}>
             {children}
             <Toaster />
-          </CookieConsentProvider>
+          </CookieConsentWrapper>
         </NextIntlClientProvider>
       </HeaderThemeProvider>
     </ThemeProvider>
