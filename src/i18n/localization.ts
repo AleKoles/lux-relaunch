@@ -1,5 +1,5 @@
 const localization = {
-  defaultLocale: 'en',
+  defaultLocale: 'de',
   locales: [
     {
       code: 'en',
